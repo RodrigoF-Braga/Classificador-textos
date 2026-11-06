@@ -1,0 +1,102 @@
+{
+  "fonte": "https://raw.githubusercontent.com/sidleal/porsimplessent/c0b7bb6ccda6b40ebd7f5524b08a5699b2266ffe/pss/pss3_align_no_splits_ori_nat.tsv",
+  "sha256": "eefe437715ec39f39f9113d317e6dd4a0f7c9d9c03211a16a3562f179e3ac323",
+  "seed": 42,
+  "sklearn": "1.8.0",
+  "linhas_fonte": 2081,
+  "pares_total": 1512,
+  "pares_treino": 1196,
+  "pares_teste": 316,
+  "grupos_treino": 123,
+  "grupos_teste": 31,
+  "documentos_treino": 123,
+  "documentos_teste": 31,
+  "ordens_teste": 632,
+  "por_lado_real": {
+    "0": 316,
+    "1": 316
+  },
+  "regra_comprimento": {
+    "acuracia": 0.4778481012658228,
+    "macro_f1": 0.4633152173913043,
+    "corretas": 302,
+    "matriz_real_predito": [
+      [
+        99,
+        217
+      ],
+      [
+        113,
+        203
+      ]
+    ]
+  },
+  "regressao_logistica": {
+    "acuracia": 0.6962025316455697,
+    "macro_f1": 0.695833959993984,
+    "corretas": 440,
+    "matriz_real_predito": [
+      [
+        231,
+        85
+      ],
+      [
+        107,
+        209
+      ]
+    ]
+  },
+  "pares_mesmo_comprimento": 104,
+  "mesmo_comprimento": {
+    "regra": {
+      "acuracia": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "corretas": 104,
+      "matriz_real_predito": [
+        [
+          0,
+          104
+        ],
+        [
+          0,
+          104
+        ]
+      ]
+    },
+    "modelo": {
+      "acuracia": 0.6634615384615384,
+      "macro_f1": 0.659654043945769,
+      "corretas": 138,
+      "matriz_real_predito": [
+        [
+          80,
+          24
+        ],
+        [
+          46,
+          58
+        ]
+      ]
+    }
+  },
+  "exemplos_de_erro": [
+    {
+      "original": "Os abusos com veículos particulares e a formação de servidores em alguns setores foram pontos cruciais de relatório sobre os gastos da Assembléia.",
+      "simplificada": "O uso indevido de veículos particulares e a formação de servidores em alguns setores foram pontos importantes do relatório sobre os gastos da Assembléia.",
+      "palavras_original": 23,
+      "palavras_simplificada": 24
+    },
+    {
+      "original": "Um deles se refere ao fato de cada deputado ter três carros cadastrados para fins de indenização por uso de carro particular.",
+      "simplificada": "Um dos temas é o fato de cada deputado ter três carros registrados para receber devolução de dinheiro por uso de carro particular.",
+      "palavras_original": 22,
+      "palavras_simplificada": 23
+    },
+    {
+      "original": "Duas situações foram detectadas pelo grupo:",
+      "simplificada": "Duas situações foram detectadas pela comissão:",
+      "palavras_original": 6,
+      "palavras_simplificada": 6
+    }
+  ]
+}
