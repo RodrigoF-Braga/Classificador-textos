@@ -1,58 +1,90 @@
-# Complexidade textual em português: comparação automática de frases originais e simplificadas
+# Roteiro do seminário: complexidade sentencial em português
 
-**Pergunta:** em pares do PorSimplesSent, quatro medidas simples de texto ajudam a identificar a frase original melhor que uma regra de comprimento?
+**Título:** Avaliação automática da complexidade sentencial em português: contribuição de atributos lexicais e sintáticos em um estudo comparativo.
 
-## Roteiro de 18 minutos
+**Objetivo da fala:** explicar o problema, relacionar a literatura às decisões do experimento e interpretar evidências, incluindo resultados que não confirmaram a expectativa de ganho.
 
-| Slide | Tempo | Ponto de fala |
-| --- | --- | --- |
-| 1. Tema | 0:30 | Apresentar equipe e pergunta. |
-| 2. Complexidade e legibilidade | 1:30 | Explicar que propriedades do texto e compreensão do leitor são relacionadas, mas distintas. Aplicação: apoiar a adaptação de materiais. |
-| 3. Leituras de base | 2:00 | Explicar uma contribuição de cada artigo e como ela orientou uma decisão do projeto. |
-| 4. Medidas | 2:00 | Comprimento, letras por palavra, proporção de palavras longas e diversidade lexical. Dar um exemplo dos limites de medir complexidade com extensão. |
-| 5. Dados | 2:00 | PorSimplesSent, pares ORI→NAT, mudanças reais de versão e divisão por produção textual. |
-| 6. Métodos | 2:00 | Regra de comprimento e regressão logística sobre diferenças de medidas. Explicar por que avaliar A/B e B/A. |
-| 7. Resultados | 2:30 | 316 pares de teste, 632 ordenações; comparar acurácia e macro-F1 e discutir o subconjunto de comprimentos iguais. |
-| 8. Erro e limites | 2:00 | Mostrar um erro registrado. Explicar o que o rótulo mede e o que faltaria para avaliar compreensão humana. |
-| 9. Demonstração | 2:00 | Mostrar um par e a decisão no notebook. Se a rede falhar, use a saída já registrada no slide 7 e o exemplo do slide 8. |
-| 10. Conclusão | 1:30 | Responder à pergunta dentro deste corpus e propor avaliação com leitores como etapa futura. |
+## Apresentação principal: 18 minutos
 
-O limite do enunciado é **20 minutos**. Ensaiem com meta de 18 minutos e distribuam a fala entre todos: cerca de 6 min para 3 pessoas, 4 min 30 s para 4 ou 3 min 36 s para 5. Com 4 pessoas, uma divisão prática é **slides 1–3 (4 min), 4–5 (4 min), 6–7 (4 min 30 s) e 8–10 (5 min 30 s)**; a pessoa dos slides 4–5 pode apresentar parte da demonstração para equilibrar. Preencham os nomes na capa e na aba Equipes.
+| Slide | Assunto | Tempo | Ideia que a pessoa precisa explicar |
+|---|---|---:|---|
+| 1 | Tema | 0:30 | Apresentar os integrantes e a pergunta central. |
+| 2 | Conceitos | 1:30 | Separar propriedades linguísticas, legibilidade e compreensão. |
+| 3 | PorSimplesSent | 1:30 | Mostrar que a construção do corpus altera a dificuldade da tarefa. PSS2 seleciona uma parte por escore de comprimento e sobreposição. |
+| 4 | NILC-Metrix | 1:15 | Explicar as dimensões e por que comparar grupos de medidas. |
+| 5 | Hipóteses | 1:00 | Definir o que seria evidência de ganho além da superfície. |
+| 6 | Dados | 1:30 | 1.512 pares, 154 documentos e rótulo editorial. |
+| 7 | Representações | 1:30 | Exemplificar frequência lexical, dependências sintáticas e TF-IDF. |
+| 8 | Modelo e validação | 1:45 | Diferenças entre frases, regularização, divisão externa e interna. |
+| 9 | Resultado principal | 1:30 | Híbrido 82,4%; intervalo por documento e limite da comparação. |
+| 10 | Ablação | 1:15 | Ganho lexical dominante; ganho sintático adicional incerto. |
+| 11 | Comprimento | 1:15 | Mesmo tamanho não torna as frases equivalentes para o modelo. |
+| 12 | Erro | 1:30 | Explicação pode alongar a frase e ainda confundir os modelos. |
+| 13 | Limitações | 1:15 | Ausência de teste externo e de evidência com leitores. |
+| 14 | Conclusão | 0:45 | Responder à pergunta com o alcance exato dos resultados. |
 
-## Dois artigos para leitura e explicação
+Slides 15–16 são apoio para referências e demonstração. Não precisam entrar na sequência principal. Se houver demonstração ao vivo, substituir parte da discussão, preservando o limite de 20 minutos. O notebook contém saídas salvas para apresentação sem rede.
 
-### Leal et al. (2024) — NILC-Metrix
+## Distribuição da fala
 
-[Artigo publicado](https://doi.org/10.1007/s10579-023-09693-w) · [Versão aberta dos autores](https://arxiv.org/abs/2201.03445).
+Como os nomes e o tamanho final da equipe não foram informados, definir pessoas antes do ensaio. Meta por pessoa: aproximadamente 6 minutos em uma equipe de 3, 4min30 em uma de 4 ou 3min36 em uma de 5. A pessoa responsável pelo código deve ensaiar também a explicação conceitual.
 
-Os autores organizam 200 medidas para português brasileiro, abrangendo propriedades como léxico, sintaxe e coesão. A ferramenta permite descrever aspectos diferentes do texto. Nosso experimento reaproveita quatro medidas de superfície do notebook didático; ele não implementa o NILC-Metrix. Na fala, expliquem por que palavras longas ou frases extensas não bastam para medir compreensão.
+Para quatro pessoas, uma divisão possível é:
 
-**Leitura prioritária:** resumo, descrição das categorias de medidas e um caso de uso. Quem apresentar deve saber dar um exemplo de uma dimensão que nosso notebook não cobre.
+- Pessoa A: slides 1–3 e 5, total de 4min30.
+- Pessoa B: slides 4, 6 e 7, mais a introdução de 15 segundos do slide 8, total de 4min30.
+- Pessoa C: restante do slide 8, slides 9–10 e abertura de 15 segundos do slide 11, total de 4min30.
+- Pessoa D: restante do slide 11 e slides 12–14, total de 4min30.
 
-### Leal, Duran e Aluísio (2018) — PorSimplesSent
+O retorno da pessoa A no slide 5 é uma transição deliberada da literatura para a pergunta. Outra distribuição é válida se o ensaio mostrar equilíbrio. Inserir os nomes na capa antes da entrega.
 
-[Artigo do COLING](https://aclanthology.org/C18-1034/) · [Corpus dos autores](https://github.com/sidleal/porsimplessent).
+## Explicações para estudar
 
-O trabalho organiza pares de frases em português alinhados por versões de simplificação e discute como reduzir soluções triviais baseadas em extensão. Nosso teste usa apenas o recorte ORI→NAT do PSS3, com mudanças e sem divisão de frases. O experimento tem sua própria seleção, atributos e separação por produção; a acurácia não é uma reprodução nem uma comparação direta com a publicada.
+### O que é ablação?
 
-**Leitura prioritária:** construção do corpus, variantes dos pares e seção de avaliação. Quem apresentar deve saber explicar por que “versão original” é um rótulo operacional e por que variantes da mesma produção ficam juntas.
+Comparar o sistema completo com versões que retiram uma família de informação. Se o desempenho cai ao retirar léxico, isso é evidência de contribuição preditiva naquele protocolo. Não demonstra causalidade da dificuldade de leitura.
 
-## Critérios do enunciado
+### Por que separar por documento?
 
-| Peso | Onde demonstrar |
-| --- | --- |
-| Conteúdo (40%) | Conceito e aplicação, corpus real, método, resultado e caso de erro. |
-| Leituras (20%) | Slide 3 e vínculos explícitos entre as contribuições dos artigos e o desenho do experimento. |
-| Slides e apoio (15%) | Sequência problema → dados → método → evidência → conclusão; fontes junto dos números e exemplos. |
-| Oral (25%) | Fala distribuída, explicação em linguagem própria e ensaio cronometrado. |
+Frases de uma mesma notícia compartilham assunto e estilo. Misturá-las entre treino e teste pode facilitar a tarefa artificialmente. O código mantém a produção inteira no mesmo grupo e verifica também repetição de frases normalizadas.
 
-## Comandos da prática
+### Por que validação aninhada?
 
-Da raiz do repositório:
+Escolher C olhando o desempenho no teste faria o teste participar do ajuste. A divisão interna escolhe o parâmetro. A divisão externa estima o desempenho em documentos não usados naquele ajuste.
 
-```bash
-uv run --with scikit-learn==1.8.0 python classificar_complexidade.py
-uv run --with scikit-learn==1.8.0 jupyter lab Classificador_Complexidade.ipynb
-```
+### O que significa 82,4%?
 
-O corpus é baixado da versão fixada do repositório dos autores e conferido por SHA-256. O script aceita uma cópia local do mesmo TSV em `--dataset`. O resultado desta execução está em `Resultado_Classificador.json`. A licença do corpus é CC BY 4.0; o material cita Leal, Duran e Aluísio (2018).
+Acurácia pareada média do híbrido no protocolo descrito, com meio acerto para empate. O intervalo condicional por grupos é de 79,9% a 84,6%. Não significa que 82,4% dos leitores compreenderiam o texto.
+
+### Aumentar o número de medidas sempre ajuda?
+
+Não. Superfície + léxico alcançou 77,2%; o conjunto completo, 77,1%. A diferença de acrescentar sintaxe ficou em −0,12 ponto percentual, com intervalo de −1,53 a +1,24. O estudo não encontrou ganho adicional claro nessa combinação.
+
+### Então por que usar regressão logística em um trabalho de mestrado?
+
+O modelo linear permite controlar o algoritmo enquanto se investigam representações. A profundidade está na pergunta, no desenho experimental, nos controles, na análise de erros e na relação com a literatura. A revisão discute redes neurais, mas o experimento não mede seu desempenho.
+
+### O resultado supera os artigos?
+
+Não é uma comparação direta. Mudam variantes do corpus, filtros, unidade, atributos e validação. A Tabela 9 de Leal et al. (2018) demonstra a sensibilidade ao cenário. Os resultados de NILC-Metrix em documentos também correspondem a outra tarefa.
+
+### O que falta para ser um avaliador de compreensão?
+
+Definir público e tarefa, obter respostas de leitores, relacionar essas respostas aos escores e avaliar um domínio externo. Tempos de leitura podem complementar respostas de compreensão, com controle do desenho. Essas etapas não foram executadas.
+
+## Atendimento aos critérios da professora
+
+| Critério | Peso | Evidência preparada | Responsabilidade da equipe |
+|---|---:|---|---|
+| Conteúdo | 40% | Conceitos, aplicações, corpus, método, resultados e limites | Entender o que cada medida observa e o que a tarefa prediz |
+| Leituras | 20% | Dois artigos centrais, três complementares, fichamentos e notas com fontes | Ler as seções indicadas e explicar decisões ligadas às referências |
+| Slides | 15% | Sequência de 14 slides principais e 2 de apoio, tabelas editáveis e fontes | Inserir nomes e conferir no computador da apresentação |
+| Oral | 25% | Roteiro de 18 minutos e sugestão de divisão | Ensaiar com cronômetro e equilibrar a fala |
+
+## Ensaio final
+
+1. Ler o resumo e as limitações do [relatório](estudo/RELATORIO.md).
+2. Conferir os [fichamentos](estudo/REFERENCIAS.md) com os PDFs dos artigos.
+3. Cada integrante explicar um resultado e um erro sem ler a tela.
+4. Ensaiar em 18 minutos, deixando 2 minutos de margem.
+5. Abrir os slides e o notebook no computador que será usado, com uma cópia local.

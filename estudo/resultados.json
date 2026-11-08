@@ -1,0 +1,7027 @@
+{
+  "pergunta": "Léxico e sintaxe acrescentam informação às medidas superficiais?",
+  "natureza": "Estudo exploratório de identificação da original, sem validação de compreensão humana",
+  "fonte": "https://raw.githubusercontent.com/sidleal/porsimplessent/c0b7bb6ccda6b40ebd7f5524b08a5699b2266ffe/pss/pss3_align_no_splits_ori_nat.tsv",
+  "corpus_sha256": "eefe437715ec39f39f9113d317e6dd4a0f7c9d9c03211a16a3562f179e3ac323",
+  "atributos": {
+    "schema": "atributos-v1",
+    "pares_sha256": "d6bd064a6253c023f8525a2aa5f37a9415d2b9178f8bea287392c7168224acf7",
+    "corpus_sha256": "eefe437715ec39f39f9113d317e6dd4a0f7c9d9c03211a16a3562f179e3ac323",
+    "spacy": "3.8.11",
+    "modelo": "pt_core_news_sm",
+    "modelo_versao": "3.8.0",
+    "wordfreq": "3.1.1",
+    "nomes": [
+      "palavras",
+      "letras_por_palavra",
+      "fracao_longa",
+      "ttr",
+      "zipf_media",
+      "zipf_p10",
+      "fracao_zipf_menor_3",
+      "fracao_sem_cobertura",
+      "zipf_conteudo_media",
+      "zipf_conteudo_p10",
+      "dependencia_media",
+      "dependencia_maxima",
+      "profundidade_media",
+      "profundidade_maxima",
+      "fracao_subordinacao",
+      "fracao_verbos",
+      "fracao_pronomes",
+      "fracao_passivas"
+    ]
+  },
+  "ambiente": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "spacy": "3.8.11",
+    "wordfreq": "3.1.1",
+    "pt_core_news_sm": "3.8.0"
+  },
+  "dados": {
+    "linhas_fonte": 2081,
+    "pares": 1512,
+    "documentos": 154,
+    "grupos": 154,
+    "frases_unicas": 3021,
+    "subgrupos": {
+      "original_mais_longa": 480,
+      "mesmo_comprimento": 497,
+      "simplificada_mais_longa": 535
+    }
+  },
+  "avaliacao": {
+    "sementes": [
+      42,
+      123,
+      2026
+    ],
+    "partes_externas": 5,
+    "partes_internas": 3,
+    "C_candidatos": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "bootstrap": 2000,
+    "bootstrap_seed": 7301,
+    "unidade": "par; empates valem 0.5; duas ordens não são independentes",
+    "ic": "percentil, reamostragem de grupos sobre acerto médio das 3 predições OOF por par; condicional às predições, sem retreino"
+  },
+  "resultados": {
+    "regra_comprimento": {
+      "acuracia": 0.4818121693121693,
+      "ic95_bootstrap_grupos": [
+        0.4565923903801666,
+        0.5075133507018578
+      ],
+      "desvio_acuracia_repeticoes": 0.0,
+      "acuracia_media_por_grupo": 0.4964801927134761,
+      "macro_f1_medio": 0.4674265448071366,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.4818121693121693,
+          "macro_f1_duas_ordens": 0.4674265448071366,
+          "empates": 497,
+          "matriz_real_predito_0_1": [
+            [
+              480,
+              1032
+            ],
+            [
+              535,
+              977
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.4818121693121693,
+          "macro_f1_duas_ordens": 0.4674265448071366,
+          "empates": 497,
+          "matriz_real_predito_0_1": [
+            [
+              480,
+              1032
+            ],
+            [
+              535,
+              977
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.4818121693121693,
+          "macro_f1_duas_ordens": 0.4674265448071366,
+          "empates": 497,
+          "matriz_real_predito_0_1": [
+            [
+              480,
+              1032
+            ],
+            [
+              535,
+              977
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 1.0,
+          "ic95_bootstrap_grupos": [
+            1.0,
+            1.0
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.5,
+          "ic95_bootstrap_grupos": [
+            0.5,
+            0.5
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.0,
+          "ic95_bootstrap_grupos": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "superficie": {
+      "acuracia": 0.6730599647266313,
+      "ic95_bootstrap_grupos": [
+        0.6510083146049167,
+        0.6941295437200345
+      ],
+      "desvio_acuracia_repeticoes": 0.002672917912914946,
+      "acuracia_media_por_grupo": 0.6511078840709655,
+      "macro_f1_medio": 0.672544318970412,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.669973544973545,
+          "macro_f1_duas_ordens": 0.6694530313544886,
+          "empates": 120,
+          "matriz_real_predito_0_1": [
+            [
+              953,
+              559
+            ],
+            [
+              439,
+              1073
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.6746031746031746,
+          "macro_f1_duas_ordens": 0.6740899627783736,
+          "empates": 120,
+          "matriz_real_predito_0_1": [
+            [
+              960,
+              552
+            ],
+            [
+              432,
+              1080
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.6746031746031746,
+          "macro_f1_duas_ordens": 0.6740899627783736,
+          "empates": 120,
+          "matriz_real_predito_0_1": [
+            [
+              960,
+              552
+            ],
+            [
+              432,
+              1080
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 0.6833333333333333,
+          "ic95_bootstrap_grupos": [
+            0.6428520984665053,
+            0.7193423074237028
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.6291079812206573,
+          "ic95_bootstrap_grupos": [
+            0.5945565850861418,
+            0.6634489715272145
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.7046728971962617,
+          "ic95_bootstrap_grupos": [
+            0.6653277075914996,
+            0.7407453936348408
+          ]
+        }
+      }
+    },
+    "lexico": {
+      "acuracia": 0.7528659611992946,
+      "ic95_bootstrap_grupos": [
+        0.7296297205528456,
+        0.7742013964552915
+      ],
+      "desvio_acuracia_repeticoes": 0.0019092270806534961,
+      "acuracia_media_por_grupo": 0.7319244858257486,
+      "macro_f1_medio": 0.7527097649582002,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.753968253968254,
+          "macro_f1_duas_ordens": 0.7538127544097694,
+          "empates": 76,
+          "matriz_real_predito_0_1": [
+            [
+              1102,
+              410
+            ],
+            [
+              334,
+              1178
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.753968253968254,
+          "macro_f1_duas_ordens": 0.7538127544097694,
+          "empates": 76,
+          "matriz_real_predito_0_1": [
+            [
+              1102,
+              410
+            ],
+            [
+              334,
+              1178
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.7506613756613757,
+          "macro_f1_duas_ordens": 0.7505037860550619,
+          "empates": 76,
+          "matriz_real_predito_0_1": [
+            [
+              1097,
+              415
+            ],
+            [
+              339,
+              1173
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 0.5854166666666667,
+          "ic95_bootstrap_grupos": [
+            0.5374616554746366,
+            0.6313338789450562
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.778672032193159,
+          "ic95_bootstrap_grupos": [
+            0.7428885241978221,
+            0.8123368374056334
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.8791277258566979,
+          "ic95_bootstrap_grupos": [
+            0.8535259557244573,
+            0.9038517000607165
+          ]
+        }
+      }
+    },
+    "sintaxe": {
+      "acuracia": 0.568342151675485,
+      "ic95_bootstrap_grupos": [
+        0.5457478772219482,
+        0.5913573200407769
+      ],
+      "desvio_acuracia_repeticoes": 0.007071876072462702,
+      "acuracia_media_por_grupo": 0.5780919851752242,
+      "macro_f1_medio": 0.5661695304205618,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.5727513227513228,
+          "macro_f1_duas_ordens": 0.5706008937461946,
+          "empates": 214,
+          "matriz_real_predito_0_1": [
+            [
+              759,
+              753
+            ],
+            [
+              539,
+              973
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.5601851851851852,
+          "macro_f1_duas_ordens": 0.5579715082681413,
+          "empates": 214,
+          "matriz_real_predito_0_1": [
+            [
+              740,
+              772
+            ],
+            [
+              558,
+              954
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.5720899470899471,
+          "macro_f1_duas_ordens": 0.5699361892473496,
+          "empates": 214,
+          "matriz_real_predito_0_1": [
+            [
+              758,
+              754
+            ],
+            [
+              540,
+              972
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 0.6666666666666666,
+          "ic95_bootstrap_grupos": [
+            0.6279863084474298,
+            0.7063169381239137
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.5063715627095909,
+          "ic95_bootstrap_grupos": [
+            0.47149396378269615,
+            0.5395573508643132
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.5376947040498442,
+          "ic95_bootstrap_grupos": [
+            0.49873099161008994,
+            0.5773294108458514
+          ]
+        }
+      }
+    },
+    "superficie_lexico": {
+      "acuracia": 0.7722663139329805,
+      "ic95_bootstrap_grupos": [
+        0.7491998558381313,
+        0.7945300419091557
+      ],
+      "desvio_acuracia_repeticoes": 0.002753526454320257,
+      "acuracia_media_por_grupo": 0.7524680108730908,
+      "macro_f1_medio": 0.772122379305817,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.7744708994708994,
+          "macro_f1_duas_ordens": 0.7743283582089553,
+          "empates": 76,
+          "matriz_real_predito_0_1": [
+            [
+              1133,
+              379
+            ],
+            [
+              303,
+              1209
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.7691798941798942,
+          "macro_f1_duas_ordens": 0.7690340088414234,
+          "empates": 76,
+          "matriz_real_predito_0_1": [
+            [
+              1125,
+              387
+            ],
+            [
+              311,
+              1201
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.7731481481481481,
+          "macro_f1_duas_ordens": 0.7730047708670722,
+          "empates": 76,
+          "matriz_real_predito_0_1": [
+            [
+              1131,
+              381
+            ],
+            [
+              305,
+              1207
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 0.7256944444444444,
+          "ic95_bootstrap_grupos": [
+            0.6827270034585196,
+            0.7677478057390853
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.7565392354124748,
+          "ic95_bootstrap_grupos": [
+            0.718864143751071,
+            0.792863626246114
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.8286604361370717,
+          "ic95_bootstrap_grupos": [
+            0.7947143575967923,
+            0.8583801223838817
+          ]
+        }
+      }
+    },
+    "superficie_sintaxe": {
+      "acuracia": 0.6970899470899471,
+      "ic95_bootstrap_grupos": [
+        0.6760315740797133,
+        0.7185035044427762
+      ],
+      "desvio_acuracia_repeticoes": 0.0017498355231908536,
+      "acuracia_media_por_grupo": 0.6918509652909067,
+      "macro_f1_medio": 0.6970369385197991,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.6964285714285714,
+          "macro_f1_duas_ordens": 0.6963754471191874,
+          "empates": 40,
+          "matriz_real_predito_0_1": [
+            [
+              1033,
+              479
+            ],
+            [
+              439,
+              1073
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.6957671957671958,
+          "macro_f1_duas_ordens": 0.6957139557185756,
+          "empates": 40,
+          "matriz_real_predito_0_1": [
+            [
+              1032,
+              480
+            ],
+            [
+              440,
+              1072
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.6990740740740741,
+          "macro_f1_duas_ordens": 0.6990214127216345,
+          "empates": 40,
+          "matriz_real_predito_0_1": [
+            [
+              1037,
+              475
+            ],
+            [
+              435,
+              1077
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 0.74375,
+          "ic95_bootstrap_grupos": [
+            0.706114528002982,
+            0.7794139337150789
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.6284372904091213,
+          "ic95_bootstrap_grupos": [
+            0.5922797638750965,
+            0.6663559592096876
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.7190031152647974,
+          "ic95_bootstrap_grupos": [
+            0.681100946940456,
+            0.7557314321378846
+          ]
+        }
+      }
+    },
+    "lexico_sintaxe": {
+      "acuracia": 0.771274250440917,
+      "ic95_bootstrap_grupos": [
+        0.7487320322038822,
+        0.7928626618707102
+      ],
+      "desvio_acuracia_repeticoes": 0.0025039278420636167,
+      "acuracia_media_por_grupo": 0.7570076745043388,
+      "macro_f1_medio": 0.7712652206887087,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.7741402116402116,
+          "macro_f1_duas_ordens": 0.7741312950318863,
+          "empates": 19,
+          "matriz_real_predito_0_1": [
+            [
+              1161,
+              351
+            ],
+            [
+              332,
+              1180
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.7701719576719577,
+          "macro_f1_duas_ordens": 0.7701628844028712,
+          "empates": 19,
+          "matriz_real_predito_0_1": [
+            [
+              1155,
+              357
+            ],
+            [
+              338,
+              1174
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.769510582010582,
+          "macro_f1_duas_ordens": 0.7695014826313686,
+          "empates": 19,
+          "matriz_real_predito_0_1": [
+            [
+              1154,
+              358
+            ],
+            [
+              339,
+              1173
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 0.7263888888888889,
+          "ic95_bootstrap_grupos": [
+            0.6877267515193212,
+            0.7637132919865114
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.7535211267605634,
+          "ic95_bootstrap_grupos": [
+            0.7158335993473788,
+            0.7921429765265191
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.8280373831775701,
+          "ic95_bootstrap_grupos": [
+            0.7967778008076809,
+            0.8583333333333333
+          ]
+        }
+      }
+    },
+    "completo": {
+      "acuracia": 0.7710537918871252,
+      "ic95_bootstrap_grupos": [
+        0.7489966394155108,
+        0.7912125463309495
+      ],
+      "desvio_acuracia_repeticoes": 0.002322674989605936,
+      "acuracia_media_por_grupo": 0.7629922074370737,
+      "macro_f1_medio": 0.7710447534315411,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.7688492063492064,
+          "macro_f1_duas_ordens": 0.7688400808598661,
+          "empates": 19,
+          "matriz_real_predito_0_1": [
+            [
+              1153,
+              359
+            ],
+            [
+              340,
+              1172
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.7734788359788359,
+          "macro_f1_duas_ordens": 0.7734698932603837,
+          "empates": 19,
+          "matriz_real_predito_0_1": [
+            [
+              1160,
+              352
+            ],
+            [
+              333,
+              1179
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.7708333333333334,
+          "macro_f1_duas_ordens": 0.7708242861743737,
+          "empates": 19,
+          "matriz_real_predito_0_1": [
+            [
+              1156,
+              356
+            ],
+            [
+              337,
+              1175
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 0.7722222222222223,
+          "ic95_bootstrap_grupos": [
+            0.7363670647527415,
+            0.8054105228495113
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.7360831656606304,
+          "ic95_bootstrap_grupos": [
+            0.6972043281293754,
+            0.7763794744546629
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.8024922118380062,
+          "ic95_bootstrap_grupos": [
+            0.7699868336711536,
+            0.8343021026922177
+          ]
+        }
+      }
+    },
+    "tfidf": {
+      "acuracia": 0.7261904761904762,
+      "ic95_bootstrap_grupos": [
+        0.7064087888084193,
+        0.7461120506809557
+      ],
+      "desvio_acuracia_repeticoes": 0.0034524823111476903,
+      "acuracia_media_por_grupo": 0.73697947653358,
+      "macro_f1_medio": 0.7251505823747871,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.7222222222222222,
+          "macro_f1_duas_ordens": 0.7212123819562459,
+          "empates": 182,
+          "matriz_real_predito_0_1": [
+            [
+              1001,
+              511
+            ],
+            [
+              329,
+              1183
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.728505291005291,
+          "macro_f1_duas_ordens": 0.7274178629010786,
+          "empates": 191,
+          "matriz_real_predito_0_1": [
+            [
+              1006,
+              506
+            ],
+            [
+              315,
+              1197
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.7278439153439153,
+          "macro_f1_duas_ordens": 0.7268215022670367,
+          "empates": 185,
+          "matriz_real_predito_0_1": [
+            [
+              1008,
+              504
+            ],
+            [
+              319,
+              1193
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 0.7184027777777777,
+          "ic95_bootstrap_grupos": [
+            0.6800518839490515,
+            0.7546073579725147
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.6465459423205903,
+          "ic95_bootstrap_grupos": [
+            0.6174492053364871,
+            0.6760396773001988
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.807165109034268,
+          "ic95_bootstrap_grupos": [
+            0.7744288673638494,
+            0.8388256611547807
+          ]
+        }
+      }
+    },
+    "hibrido": {
+      "acuracia": 0.8236331569664902,
+      "ic95_bootstrap_grupos": [
+        0.799257691926486,
+        0.845914809247161
+      ],
+      "desvio_acuracia_repeticoes": 0.005927834946979187,
+      "acuracia_media_por_grupo": 0.8263727738554275,
+      "macro_f1_medio": 0.8236269079198605,
+      "repeticoes": [
+        {
+          "acuracia_pareada": 0.8167989417989417,
+          "macro_f1_duas_ordens": 0.8167924506017551,
+          "empates": 18,
+          "matriz_real_predito_0_1": [
+            [
+              1226,
+              286
+            ],
+            [
+              268,
+              1244
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.8273809523809523,
+          "macro_f1_duas_ordens": 0.8273748361265634,
+          "empates": 18,
+          "matriz_real_predito_0_1": [
+            [
+              1242,
+              270
+            ],
+            [
+              252,
+              1260
+            ]
+          ]
+        },
+        {
+          "acuracia_pareada": 0.8267195767195767,
+          "macro_f1_duas_ordens": 0.8267134370312629,
+          "empates": 18,
+          "matriz_real_predito_0_1": [
+            [
+              1241,
+              271
+            ],
+            [
+              253,
+              1259
+            ]
+          ]
+        }
+      ],
+      "subgrupos": {
+        "original_mais_longa": {
+          "pares": 480,
+          "acuracia": 0.8416666666666667,
+          "ic95_bootstrap_grupos": [
+            0.8064915723309775,
+            0.8746586134453781
+          ]
+        },
+        "mesmo_comprimento": {
+          "pares": 497,
+          "acuracia": 0.7773306505700872,
+          "ic95_bootstrap_grupos": [
+            0.7373196044765024,
+            0.8160007768361581
+          ]
+        },
+        "simplificada_mais_longa": {
+          "pares": 535,
+          "acuracia": 0.8504672897196262,
+          "ic95_bootstrap_grupos": [
+            0.8172839319597669,
+            0.8799476861167003
+          ]
+        }
+      }
+    }
+  },
+  "comparacoes": {
+    "completo_menos_superficie": {
+      "diferenca_acuracia": 0.09799382716049385,
+      "ic95_bootstrap_pareado_grupos": [
+        0.07384750406712902,
+        0.12186764187704678
+      ]
+    },
+    "superficie_lexico_menos_superficie": {
+      "diferenca_acuracia": 0.0992063492063492,
+      "ic95_bootstrap_pareado_grupos": [
+        0.07582963220665981,
+        0.12182187464839588
+      ]
+    },
+    "superficie_sintaxe_menos_superficie": {
+      "diferenca_acuracia": 0.024029982363315692,
+      "ic95_bootstrap_pareado_grupos": [
+        0.007098734549204562,
+        0.040644999582432124
+      ]
+    },
+    "completo_menos_superficie_lexico": {
+      "diferenca_acuracia": -0.0012125220458553798,
+      "ic95_bootstrap_pareado_grupos": [
+        -0.015278840786674918,
+        0.012419067743681516
+      ]
+    },
+    "completo_menos_superficie_sintaxe": {
+      "diferenca_acuracia": 0.07396384479717813,
+      "ic95_bootstrap_pareado_grupos": [
+        0.05235904159011693,
+        0.09310510477593116
+      ]
+    },
+    "completo_menos_lexico_sintaxe": {
+      "diferenca_acuracia": -0.0002204585537918884,
+      "ic95_bootstrap_pareado_grupos": [
+        -0.010889839861258136,
+        0.010294503387894453
+      ]
+    },
+    "tfidf_menos_completo": {
+      "diferenca_acuracia": -0.04486331569664904,
+      "ic95_bootstrap_pareado_grupos": [
+        -0.07148835544389119,
+        -0.018569104869640137
+      ]
+    },
+    "hibrido_menos_tfidf": {
+      "diferenca_acuracia": 0.09744268077601412,
+      "ic95_bootstrap_pareado_grupos": [
+        0.0740984772512591,
+        0.12189359541703658
+      ]
+    }
+  },
+  "coeficientes_completo": [
+    {
+      "atributo": "palavras",
+      "coef_mediano": 0.3927232932320846,
+      "fracao_positiva": 1.0
+    },
+    {
+      "atributo": "letras_por_palavra",
+      "coef_mediano": 0.3277960010451703,
+      "fracao_positiva": 1.0
+    },
+    {
+      "atributo": "fracao_longa",
+      "coef_mediano": -0.03501736875356223,
+      "fracao_positiva": 0.4
+    },
+    {
+      "atributo": "ttr",
+      "coef_mediano": 0.10130967590468014,
+      "fracao_positiva": 0.9333333333333333
+    },
+    {
+      "atributo": "zipf_media",
+      "coef_mediano": -0.372667226999721,
+      "fracao_positiva": 0.0
+    },
+    {
+      "atributo": "zipf_p10",
+      "coef_mediano": -0.3687342805487091,
+      "fracao_positiva": 0.0
+    },
+    {
+      "atributo": "fracao_zipf_menor_3",
+      "coef_mediano": 0.15529601486959416,
+      "fracao_positiva": 0.9333333333333333
+    },
+    {
+      "atributo": "fracao_sem_cobertura",
+      "coef_mediano": 0.011957743151351617,
+      "fracao_positiva": 0.5333333333333333
+    },
+    {
+      "atributo": "zipf_conteudo_media",
+      "coef_mediano": -0.30293952031528404,
+      "fracao_positiva": 0.0
+    },
+    {
+      "atributo": "zipf_conteudo_p10",
+      "coef_mediano": -0.8989061992314844,
+      "fracao_positiva": 0.0
+    },
+    {
+      "atributo": "dependencia_media",
+      "coef_mediano": 0.3623305112152297,
+      "fracao_positiva": 1.0
+    },
+    {
+      "atributo": "dependencia_maxima",
+      "coef_mediano": -0.12074149225957338,
+      "fracao_positiva": 0.13333333333333333
+    },
+    {
+      "atributo": "profundidade_media",
+      "coef_mediano": 0.09447390033575001,
+      "fracao_positiva": 1.0
+    },
+    {
+      "atributo": "profundidade_maxima",
+      "coef_mediano": -0.13004496584688582,
+      "fracao_positiva": 0.0
+    },
+    {
+      "atributo": "fracao_subordinacao",
+      "coef_mediano": -0.07911820956426903,
+      "fracao_positiva": 0.0
+    },
+    {
+      "atributo": "fracao_verbos",
+      "coef_mediano": -0.12620446102359295,
+      "fracao_positiva": 0.0
+    },
+    {
+      "atributo": "fracao_pronomes",
+      "coef_mediano": 0.02085115646996993,
+      "fracao_positiva": 1.0
+    },
+    {
+      "atributo": "fracao_passivas",
+      "coef_mediano": 0.32329125739670644,
+      "fracao_positiva": 1.0
+    }
+  ],
+  "coeficientes_por_parte": [
+    {
+      "semente": 42,
+      "parte": 0,
+      "coeficientes": [
+        0.45115902403281594,
+        0.3277960010451703,
+        0.009826708566734428,
+        0.0748633510006475,
+        -0.35777256734667984,
+        -0.4291891922445543,
+        0.13932448181667717,
+        -0.03318333784634614,
+        -0.2033801645866554,
+        -1.0490649007507842,
+        0.33793655635132747,
+        -0.08128664890626934,
+        0.19791403429255214,
+        -0.2319527788368265,
+        -0.11913561722356182,
+        -0.06982409007931985,
+        0.04136866217147201,
+        0.31924020864409675
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "coeficientes": [
+        0.284395903382034,
+        0.3046157730512648,
+        0.031194847991254857,
+        0.15099641490938967,
+        -0.2857903966179699,
+        -0.32911368842956773,
+        0.11879652262438266,
+        0.011957743151351617,
+        -0.3612497901766613,
+        -0.5368424708472322,
+        0.24218049116977666,
+        -0.014423170691242975,
+        0.07029869743330736,
+        -0.02591278900462514,
+        -0.04518734254535452,
+        -0.1091192992301828,
+        0.018665260162456346,
+        0.19034642155320763
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "coeficientes": [
+        0.2536343940881422,
+        0.27558203483405985,
+        0.05592251587115098,
+        0.10214653150011693,
+        -0.372667226999721,
+        -0.30916987548374897,
+        0.1867359354412666,
+        0.030812786585317633,
+        -0.3711352520021497,
+        -0.5789506512422047,
+        0.23724697457848043,
+        0.0028115754803467387,
+        0.04979282499218194,
+        -0.06260907263251672,
+        -0.017146465541482192,
+        -0.17225063488315875,
+        0.007358332729518429,
+        0.28292195475661536
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "coeficientes": [
+        0.3927232932320846,
+        0.3134987010158072,
+        -0.09060256492633648,
+        0.062280732269969816,
+        -0.5545266613398516,
+        -0.572483577739977,
+        0.1755878893727854,
+        0.17430727235981033,
+        -0.3597233466013033,
+        -0.8160682066714298,
+        0.4245925597027569,
+        -0.14883410785200013,
+        0.004377385829395061,
+        -0.038292019629467294,
+        -0.1436936394423471,
+        -0.08218243848565986,
+        0.07898023721125408,
+        0.33718692280473656
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "coeficientes": [
+        0.5201096978961307,
+        0.5819731705045963,
+        -0.2837136623564018,
+        0.0936397752177083,
+        -0.6404406114539863,
+        -0.4429009701473892,
+        0.12963616041323292,
+        -0.0400861680306692,
+        -0.23819635581736373,
+        -1.0012099049117356,
+        0.5283467709618995,
+        -0.2027015008521905,
+        0.17598607745692743,
+        -0.15340379150503838,
+        -0.14647467466968095,
+        -0.14679420644868954,
+        0.026990702008770445,
+        0.43470531702023596
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "coeficientes": [
+        0.4514673768480521,
+        0.4465221783763979,
+        -0.04173037624109738,
+        0.10541311672258848,
+        -0.5329459387751158,
+        -0.3451744417800749,
+        0.10566256555862007,
+        0.14534185843343345,
+        -0.20552242703261941,
+        -1.0990200037738542,
+        0.39807272606174643,
+        -0.06588603095276829,
+        0.08639376554307365,
+        -0.13004496584688582,
+        -0.10876212154531371,
+        -0.14181568734692954,
+        0.13668767459322836,
+        0.32329125739670644
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "coeficientes": [
+        0.5174052346820726,
+        0.3386884649796776,
+        -0.03501736875356223,
+        -0.01819071367783787,
+        -1.0087757386670875,
+        -0.3239845553160141,
+        0.09730508216347472,
+        -0.04140036959776659,
+        -0.1578979379512396,
+        -0.9628142918176888,
+        0.4970630260786518,
+        -0.26136140527479695,
+        0.15946321135368707,
+        -0.26731516010974793,
+        -0.017762986409589426,
+        -0.35349490466905753,
+        0.005748903548164269,
+        0.44678189044112027
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "coeficientes": [
+        0.2918654990522546,
+        0.2566928647464473,
+        0.006321645589709589,
+        0.10016621126137361,
+        -0.3258086305066837,
+        -0.42113904603591007,
+        0.18027243177416874,
+        -0.00870930419588543,
+        -0.30293952031528404,
+        -0.5794447040131989,
+        0.2182537622353817,
+        -0.006104981860464183,
+        0.09447390033575001,
+        -0.008888261216546393,
+        -0.05434269636289577,
+        -0.10321855043399376,
+        0.02085115646996993,
+        0.2605075624496099
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "coeficientes": [
+        0.263059982338259,
+        0.25627814644631614,
+        0.013871153767861886,
+        0.1233168442253585,
+        -0.27204775143757426,
+        -0.3364129591487876,
+        0.15529601486959416,
+        0.035552909557827916,
+        -0.48450914712971305,
+        -0.5731261876969352,
+        0.27324255508286965,
+        0.012280667504861547,
+        0.043938333774173624,
+        -0.023509800339812464,
+        -0.07911820956426903,
+        -0.023015807802840224,
+        0.010056095261507558,
+        0.24252747363060162
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "coeficientes": [
+        0.3941551204909176,
+        0.4747970235749276,
+        -0.1626668626589585,
+        0.14496585443802776,
+        -0.33007334411084777,
+        -0.3687342805487091,
+        0.15391215438584546,
+        -0.0819855813219983,
+        -0.3354087518855282,
+        -0.8989061992314844,
+        0.4006417601950458,
+        -0.13495756600477074,
+        0.1431230212432937,
+        -0.15611577252347958,
+        -0.12602376600065823,
+        -0.11473830902789127,
+        0.007317775018512881,
+        0.3383079821687994
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "coeficientes": [
+        0.38080660160269103,
+        0.278098007719828,
+        -0.048706759746964354,
+        0.11905494001954312,
+        -0.4546512772118868,
+        -0.5266219260172652,
+        0.26453793953925037,
+        -0.039335040442171884,
+        -0.24433994778277462,
+        -0.7606165317401683,
+        0.4412377698824493,
+        -0.12370367252412663,
+        0.043669888075571886,
+        -0.062437666528985,
+        -0.11221483356794566,
+        -0.15007403752126466,
+        0.06225031241905518,
+        0.37657966842016877
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "coeficientes": [
+        0.5135276570952793,
+        0.3337298052678278,
+        -0.01655643352568554,
+        0.09041250516141972,
+        -0.6872366645842862,
+        -0.20322928432542312,
+        0.1682090792295661,
+        0.028311817319881843,
+        -0.25394351880830573,
+        -1.0297922750364241,
+        0.3623305112152297,
+        -0.13000452148655298,
+        0.09753059311641094,
+        -0.14771269697029007,
+        -0.0415244218911785,
+        -0.2968752085699093,
+        0.013734065224519823,
+        0.31558309165176485
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "coeficientes": [
+        0.36675191187249495,
+        0.5503774631880973,
+        -0.13921570186327428,
+        0.03266827558530776,
+        -0.3391150660882963,
+        -0.3527245798662867,
+        0.18344677578060076,
+        0.0960081958877234,
+        -0.3448060081843659,
+        -0.9836157050947429,
+        0.34551407689527164,
+        -0.12074149225957338,
+        0.12749343917949305,
+        -0.1424873227585565,
+        -0.05404418823518424,
+        -0.12620446102359295,
+        0.07509932077822251,
+        0.35148181706131343
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "coeficientes": [
+        0.5391578658791722,
+        0.6063979408769608,
+        -0.2114630568819983,
+        0.10130967590468014,
+        -0.906002571042081,
+        -0.3914924024211601,
+        -0.2288899191777226,
+        -0.1480779058381782,
+        -0.1341706613184326,
+        -1.266515074629109,
+        0.4755914160114133,
+        -0.1543080488877381,
+        0.2053196419767975,
+        -0.19095541925883333,
+        -0.058306370064253855,
+        -0.2125621421871066,
+        0.040173634857380444,
+        0.5127094554824159
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "coeficientes": [
+        0.2721706872020685,
+        0.2247312131691938,
+        0.01482277445598721,
+        0.14770785186802624,
+        -0.2582550971452621,
+        -0.37479298415798146,
+        0.17908617320979578,
+        0.028620705546642027,
+        -0.431363003795847,
+        -0.5363967526898998,
+        0.2756882577880378,
+        -0.013864608830204262,
+        0.08562738227012376,
+        -0.04755578591661921,
+        -0.10122880597360741,
+        -0.03933795025099241,
+        0.0016813430153221783,
+        0.2082605865243744
+      ]
+    }
+  ],
+  "ajustes_internos": [
+    {
+      "semente": 42,
+      "parte": 0,
+      "modelo": "superficie",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.6638795986622074,
+        0.6588628762541806,
+        0.6630434782608695,
+        0.6630434782608695
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 0,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7520903010033445,
+        0.7445652173913043,
+        0.7462374581939799,
+        0.7462374581939799
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 0,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5689799331103679,
+        0.5656354515050167,
+        0.5589464882943144,
+        0.5581103678929766
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 0,
+      "modelo": "superficie_lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7646321070234113,
+        0.7554347826086957,
+        0.7562709030100334,
+        0.7545986622073578
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 0,
+      "modelo": "superficie_sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.681438127090301,
+        0.6739130434782609,
+        0.6730769230769231,
+        0.6739130434782609
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 0,
+      "modelo": "lexico_sintaxe",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7654682274247492,
+        0.7646321070234113,
+        0.7646321070234113,
+        0.7663043478260869
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 0,
+      "modelo": "completo",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7663043478260869,
+        0.7713210702341137,
+        0.7663043478260869,
+        0.7646321070234113
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 0,
+      "modelo": "tfidf",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6722408026755853,
+        0.6714046822742475,
+        0.6839464882943144,
+        0.6822742474916388
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 0,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7642140468227425,
+        0.7767558528428093,
+        0.8018394648829431,
+        0.810200668896321
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "modelo": "superficie",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6843202668890742,
+        0.6843202668890742,
+        0.6868223519599667,
+        0.6876563803169308
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7510425354462051,
+        0.7477064220183486,
+        0.7477064220183486,
+        0.7485404503753128
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "modelo": "sintaxe",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.5554628857381151,
+        0.5587989991659716,
+        0.5596330275229358,
+        0.5604670558798999
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "modelo": "superficie_lexico",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7660550458715596,
+        0.7652210175145955,
+        0.7677231025854879,
+        0.768557130942452
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "modelo": "superficie_sintaxe",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6859883236030025,
+        0.6976647206005004,
+        0.7018348623853211,
+        0.7026688907422852
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "modelo": "lexico_sintaxe",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.762718932443703,
+        0.7585487906588824,
+        0.7610508757297748,
+        0.7635529608006673
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "modelo": "completo",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7677231025854879,
+        0.7577147623019183,
+        0.75604670558799,
+        0.75604670558799
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6697247706422018,
+        0.6738949124270225,
+        0.6814011676396997,
+        0.6905754795663053
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7698081734778982,
+        0.780650542118432,
+        0.7939949958298582,
+        0.8098415346121768
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "modelo": "superficie",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.6800966962127317,
+        0.6760676873489122,
+        0.6744560838033844,
+        0.6736502820306205
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.75825946817083,
+        0.7510072522159549,
+        0.7510072522159549,
+        0.7510072522159549
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5612409347300564,
+        0.5596293311845286,
+        0.5612409347300564,
+        0.5596293311845286
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "modelo": "superficie_lexico",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.7606768734891217,
+        0.75825946817083,
+        0.7647058823529411,
+        0.7647058823529411
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "modelo": "superficie_sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.6857373086220789,
+        0.6825141015310233,
+        0.6841257050765511,
+        0.6841257050765511
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "modelo": "lexico_sintaxe",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7727639000805802,
+        0.7703464947622884,
+        0.7759871071716358,
+        0.7767929089443997
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "modelo": "completo",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7719580983078163,
+        0.7687348912167606,
+        0.7679290894439967,
+        0.7679290894439967
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6833199033037872,
+        0.684931506849315,
+        0.6921837228041902,
+        0.693795326349718
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7687348912167606,
+        0.7784045124899275,
+        0.8025785656728445,
+        0.8243352135374697
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "modelo": "superficie",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6749369217830109,
+        0.6783010933557612,
+        0.6774600504625736,
+        0.6774600504625736
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7607232968881413,
+        0.7607232968881413,
+        0.7590412111017661,
+        0.7573591253153911
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5710681244743482,
+        0.5668629100084104,
+        0.5668629100084104,
+        0.567703952901598
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "modelo": "superficie_lexico",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7708158116063919,
+        0.7741799831791422,
+        0.7716568544995794,
+        0.7741799831791422
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "modelo": "superficie_sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6963835155592936,
+        0.7056349873843566,
+        0.704793944491169,
+        0.7056349873843566
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "modelo": "lexico_sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7699747687132044,
+        0.7733389402859546,
+        0.7716568544995794,
+        0.7733389402859546
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "modelo": "completo",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7733389402859546,
+        0.7817493692178301,
+        0.7783851976450799,
+        0.7775441547518923
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "modelo": "tfidf",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6761984861227922,
+        0.6812447434819175,
+        0.7014297729184188,
+        0.6921783010933558
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7678721614802355,
+        0.776282590412111,
+        0.8048780487804879,
+        0.8242220353238016
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "modelo": "superficie",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6819296811120196,
+        0.695829926410466,
+        0.6966475878986099,
+        0.6950122649223222
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "modelo": "lexico",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7534750613246116,
+        0.7534750613246116,
+        0.7559280457890434,
+        0.7575633687653311
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5878986099754702,
+        0.5846279640228945,
+        0.5846279640228945,
+        0.5846279640228945
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "modelo": "superficie_lexico",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7755519215044971,
+        0.776369582992641,
+        0.7755519215044971,
+        0.7755519215044971
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "modelo": "superficie_sintaxe",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7109566639411283,
+        0.7174979558462796,
+        0.722403924775143,
+        0.723221586263287
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "modelo": "lexico_sintaxe",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.7771872444807849,
+        0.7771872444807849,
+        0.7780049059689289,
+        0.7780049059689289
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "modelo": "completo",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7845461978740801,
+        0.7845461978740801,
+        0.7845461978740801,
+        0.7853638593622241
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6917416189697465,
+        0.6933769419460344,
+        0.7080948487326247,
+        0.7179067865903516
+      ]
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7808667211774325,
+        0.7890433360588717,
+        0.8201144726083401,
+        0.8381030253475061
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "modelo": "superficie",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.6734104046242775,
+        0.6701073492981008,
+        0.6676300578034682,
+        0.6676300578034682
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7510322047894302,
+        0.7460776218001651,
+        0.7452518579686209,
+        0.7444260941370768
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5569777043765483,
+        0.5561519405450042,
+        0.5536746490503716,
+        0.5528488852188275
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "modelo": "superficie_lexico",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7642444260941371,
+        0.7650701899256812,
+        0.7675474814203138,
+        0.768373245251858
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "modelo": "superficie_sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6899256812551611,
+        0.6957060280759703,
+        0.6948802642444261,
+        0.694054500412882
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "modelo": "lexico_sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7601156069364162,
+        0.7625928984310487,
+        0.7617671345995045,
+        0.7609413707679603
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "modelo": "completo",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.7601156069364162,
+        0.7601156069364162,
+        0.7634186622625929,
+        0.7625928984310487
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "modelo": "tfidf",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6812551610239471,
+        0.6886870355078447,
+        0.70355078447564,
+        0.7002477291494632
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7609413707679603,
+        0.7741535920726672,
+        0.7981007431874484,
+        0.8187448389760529
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "modelo": "superficie",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6794554455445545,
+        0.6885313531353136,
+        0.6868811881188119,
+        0.6868811881188119
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7677392739273927,
+        0.7644389438943895,
+        0.7677392739273927,
+        0.7677392739273927
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "modelo": "sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.5668316831683168,
+        0.5693069306930693,
+        0.5651815181518152,
+        0.5651815181518152
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "modelo": "superficie_lexico",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.7801155115511551,
+        0.7858910891089109,
+        0.7883663366336634,
+        0.7875412541254125
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "modelo": "superficie_sintaxe",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6905940594059405,
+        0.7070957095709571,
+        0.7095709570957096,
+        0.7079207920792079
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "modelo": "lexico_sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7805280528052805,
+        0.7755775577557755,
+        0.7714521452145214,
+        0.773102310231023
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "modelo": "completo",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.778052805280528,
+        0.7813531353135313,
+        0.7821782178217822,
+        0.7821782178217822
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6926567656765676,
+        0.6992574257425742,
+        0.7075082508250825,
+        0.7165841584158416
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7735148514851485,
+        0.790016501650165,
+        0.8172442244224423,
+        0.8312706270627063
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "modelo": "superficie",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6739312657166806,
+        0.683151718357083,
+        0.6848281642917016,
+        0.6848281642917016
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7611064543168483,
+        0.7544006705783739,
+        0.7485331098072087,
+        0.7485331098072087
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5561609388097234,
+        0.5461022632020117,
+        0.5511316010058676,
+        0.5502933780385583
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "modelo": "superficie_lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7761944677284157,
+        0.7694886839899413,
+        0.7661357921207042,
+        0.7678122380553227
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "modelo": "superficie_sintaxe",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6948868398994132,
+        0.6965632858340318,
+        0.6982397317686505,
+        0.6982397317686505
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "modelo": "lexico_sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7694886839899413,
+        0.7694886839899413,
+        0.768650461022632,
+        0.7694886839899413
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "modelo": "completo",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7728415758591786,
+        0.7703269069572506,
+        0.7678122380553227,
+        0.7703269069572506
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6659681475272422,
+        0.6693210393964795,
+        0.681894383906119,
+        0.6886001676445934
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7757753562447611,
+        0.778290025146689,
+        0.8009220452640402,
+        0.8093042749371333
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "modelo": "superficie",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.6681559707554834,
+        0.665718927701056,
+        0.6665312753858651,
+        0.6673436230706743
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7550771730300568,
+        0.747766043866775,
+        0.7445166531275386,
+        0.7437043054427295
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5686433793663688,
+        0.5645816409423233,
+        0.5637692932575142,
+        0.5637692932575142
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "modelo": "superficie_lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7688870836718116,
+        0.7688870836718116,
+        0.764825345247766,
+        0.7656376929325751
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "modelo": "superficie_sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6689683184402925,
+        0.6835905767668562,
+        0.6835905767668562,
+        0.681965881397238
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "modelo": "lexico_sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7696994313566207,
+        0.7640129975629569,
+        0.7672623883021933,
+        0.7672623883021933
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "modelo": "completo",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7713241267262388,
+        0.7705117790414298,
+        0.7705117790414298,
+        0.7688870836718116
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.685621445978879,
+        0.685621445978879,
+        0.6929325751421609,
+        0.7075548334687246
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7676685621445979,
+        0.7814784727863525,
+        0.80178716490658,
+        0.8131600324939074
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "modelo": "superficie",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6648626144879267,
+        0.6798501248959201,
+        0.6765195670274771,
+        0.6765195670274771
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7431307243963364,
+        0.7389675270607827,
+        0.734804329725229,
+        0.734804329725229
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "modelo": "sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.5653621981681932,
+        0.5670274771024146,
+        0.5653621981681932,
+        0.5645295587010825
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "modelo": "superficie_lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.763946711074105,
+        0.753955037468776,
+        0.7564529558701082,
+        0.7564529558701082
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "modelo": "superficie_sintaxe",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6777685262281432,
+        0.6894254787676936,
+        0.6910907577019151,
+        0.6902581182348043
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "modelo": "lexico_sintaxe",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7593671940049959,
+        0.761865112406328,
+        0.7626977518734388,
+        0.7635303913405496
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "modelo": "completo",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7701915070774354,
+        0.7735220649458784,
+        0.7643630308076603,
+        0.765195670274771
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "modelo": "tfidf",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6894254787676936,
+        0.6910907577019151,
+        0.6952539550374688,
+        0.6927560366361366
+      ]
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7706078268109908,
+        0.7855953372189842,
+        0.8072439633638634,
+        0.8097418817651957
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "modelo": "superficie",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6649659863945578,
+        0.6675170068027211,
+        0.6658163265306123,
+        0.6658163265306123
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7551020408163265,
+        0.7508503401360545,
+        0.7482993197278912,
+        0.7482993197278912
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5586734693877551,
+        0.5561224489795918,
+        0.5578231292517006,
+        0.5578231292517006
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "modelo": "superficie_lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7695578231292517,
+        0.7678571428571429,
+        0.7695578231292517,
+        0.7695578231292517
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "modelo": "superficie_sintaxe",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6836734693877551,
+        0.6913265306122449,
+        0.6938775510204082,
+        0.6938775510204082
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "modelo": "lexico_sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7772108843537415,
+        0.7712585034013606,
+        0.7712585034013606,
+        0.7704081632653061
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "modelo": "completo",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7704081632653061,
+        0.7755102040816326,
+        0.7746598639455783,
+        0.7746598639455783
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6904761904761905,
+        0.6938775510204082,
+        0.7032312925170068,
+        0.7134353741496599
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7716836734693877,
+        0.7827380952380952,
+        0.8090986394557823,
+        0.8227040816326531
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "modelo": "superficie",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.6797570850202429,
+        0.6692307692307692,
+        0.6748987854251012,
+        0.6757085020242914
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.751417004048583,
+        0.7441295546558705,
+        0.7433198380566801,
+        0.7433198380566801
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5753036437246963,
+        0.5744939271255061,
+        0.5728744939271255,
+        0.5736842105263158
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "modelo": "superficie_lexico",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7684210526315789,
+        0.7659919028340081,
+        0.7659919028340081,
+        0.7692307692307693
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "modelo": "superficie_sintaxe",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6910931174089069,
+        0.6967611336032389,
+        0.6959514170040486,
+        0.6975708502024291
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "modelo": "lexico_sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7672064777327935,
+        0.7704453441295547,
+        0.7672064777327935,
+        0.7663967611336032
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "modelo": "completo",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.765587044534413,
+        0.7663967611336032,
+        0.7704453441295547,
+        0.7704453441295547
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6878542510121457,
+        0.6846153846153846,
+        0.7032388663967611,
+        0.7170040485829959
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7659919028340081,
+        0.7724696356275303,
+        0.7983805668016194,
+        0.8242914979757086
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "modelo": "superficie",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.6739850869925434,
+        0.6781275890637946,
+        0.6822700911350456,
+        0.6814415907207954
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7555923777961889,
+        0.7531068765534383,
+        0.7514498757249378,
+        0.7514498757249378
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5658657829328915,
+        0.5650372825186413,
+        0.5650372825186413,
+        0.5633802816901409
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "modelo": "superficie_lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7771333885666943,
+        0.7738193869096934,
+        0.776304888152444,
+        0.7771333885666943
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "modelo": "superficie_sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6888980944490473,
+        0.6938690969345485,
+        0.6913835956917979,
+        0.6913835956917979
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "modelo": "lexico_sintaxe",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7630488815244407,
+        0.7605633802816901,
+        0.7638773819386909,
+        0.7663628831814416
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "modelo": "completo",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7696768848384424,
+        0.7812758906379453,
+        0.7804473902236951,
+        0.7804473902236951
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6652858326429163,
+        0.6652858326429163,
+        0.6851698425849213,
+        0.6868268434134217
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7626346313173157,
+        0.7808616404308202,
+        0.8007456503728252,
+        0.8181441590720795
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "modelo": "superficie",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6763005780346821,
+        0.6870355078447564,
+        0.6862097440132122,
+        0.6878612716763006
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "modelo": "lexico",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.7650701899256812,
+        0.7658959537572254,
+        0.7658959537572254,
+        0.7642444260941371
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5561519405450042,
+        0.5503715937241949,
+        0.5520231213872833,
+        0.5520231213872833
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "modelo": "superficie_lexico",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.773327828241123,
+        0.782411230388109,
+        0.7815854665565648,
+        0.782411230388109
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "modelo": "superficie_sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.694054500412882,
+        0.7072667217175888,
+        0.7056151940545005,
+        0.7064409578860446
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "modelo": "lexico_sintaxe",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.7770437654830719,
+        0.7935590421139554,
+        0.7960363336085879,
+        0.7960363336085879
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "modelo": "completo",
+      "C": 1.0,
+      "acuracias_internas": [
+        0.7853014037985137,
+        0.791907514450867,
+        0.7943848059454995,
+        0.7943848059454995
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.6924029727497936,
+        0.6932287365813378,
+        0.699009083402147,
+        0.7146985962014863
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.781998348472337,
+        0.7927332782824112,
+        0.8216350123864574,
+        0.8307184145334434
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "modelo": "superficie",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6694011484823625,
+        0.6751435602953241,
+        0.6751435602953241,
+        0.6751435602953241
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "modelo": "lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7461033634126333,
+        0.7428219852337982,
+        0.7403609515996719,
+        0.7403609515996719
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "modelo": "sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.5586546349466776,
+        0.5545529122231337,
+        0.55701394585726,
+        0.5561936013125512
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "modelo": "superficie_lexico",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7575881870385562,
+        0.7543068088597211,
+        0.7469237079573421,
+        0.7469237079573421
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "modelo": "superficie_sintaxe",
+      "C": 0.1,
+      "acuracias_internas": [
+        0.6755537325676785,
+        0.6821164889253486,
+        0.6812961443806399,
+        0.6804757998359311
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "modelo": "lexico_sintaxe",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7584085315832649,
+        0.7559474979491386,
+        0.7543068088597211,
+        0.7543068088597211
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "modelo": "completo",
+      "C": 0.01,
+      "acuracias_internas": [
+        0.7633305988515177,
+        0.7543068088597211,
+        0.751025430680886,
+        0.7526661197703035
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "modelo": "tfidf",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.677194421657096,
+        0.6788351107465135,
+        0.6911402789171452,
+        0.699343724364233
+      ]
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "modelo": "hibrido",
+      "C": 10.0,
+      "acuracias_internas": [
+        0.7694831829368335,
+        0.771123872026251,
+        0.7858900738310091,
+        0.7990155865463495
+      ]
+    }
+  ],
+  "divisoes": [
+    {
+      "semente": 42,
+      "parte": 0,
+      "treino_pares": 1196,
+      "teste_pares": 316,
+      "treino_grupos": [
+        "1",
+        "10",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "108",
+        "109",
+        "111",
+        "112",
+        "114",
+        "115",
+        "118",
+        "119",
+        "12",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "129",
+        "13",
+        "130",
+        "131",
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "139",
+        "14",
+        "141",
+        "142",
+        "143",
+        "144",
+        "145",
+        "146",
+        "147",
+        "148",
+        "149",
+        "150",
+        "151",
+        "152",
+        "153",
+        "154",
+        "155",
+        "156",
+        "157",
+        "158",
+        "162",
+        "163",
+        "164",
+        "165",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "21",
+        "27",
+        "28",
+        "29",
+        "3",
+        "30",
+        "31",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "4",
+        "42",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "5",
+        "50",
+        "52",
+        "53",
+        "54",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "7",
+        "70",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "83",
+        "85",
+        "86",
+        "88",
+        "9",
+        "90",
+        "91",
+        "92",
+        "94",
+        "95",
+        "96",
+        "97",
+        "99"
+      ],
+      "teste_grupos": [
+        "107",
+        "110",
+        "113",
+        "116",
+        "117",
+        "126",
+        "127",
+        "128",
+        "132",
+        "138",
+        "140",
+        "15",
+        "159",
+        "160",
+        "161",
+        "23",
+        "33",
+        "34",
+        "40",
+        "41",
+        "43",
+        "51",
+        "55",
+        "6",
+        "64",
+        "80",
+        "81",
+        "87",
+        "89",
+        "93",
+        "98"
+      ],
+      "vocabulario_tfidf": 17554
+    },
+    {
+      "semente": 42,
+      "parte": 1,
+      "treino_pares": 1199,
+      "teste_pares": 313,
+      "treino_grupos": [
+        "10",
+        "100",
+        "101",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "110",
+        "111",
+        "112",
+        "113",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "121",
+        "122",
+        "125",
+        "126",
+        "127",
+        "128",
+        "13",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "136",
+        "138",
+        "139",
+        "14",
+        "140",
+        "141",
+        "142",
+        "143",
+        "144",
+        "145",
+        "147",
+        "148",
+        "149",
+        "15",
+        "151",
+        "152",
+        "153",
+        "155",
+        "156",
+        "157",
+        "158",
+        "159",
+        "160",
+        "161",
+        "164",
+        "165",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "23",
+        "27",
+        "28",
+        "30",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "4",
+        "40",
+        "41",
+        "43",
+        "45",
+        "46",
+        "47",
+        "49",
+        "5",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "6",
+        "60",
+        "61",
+        "62",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "7",
+        "70",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "79",
+        "80",
+        "81",
+        "83",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "93",
+        "94",
+        "95",
+        "97",
+        "98",
+        "99"
+      ],
+      "teste_grupos": [
+        "1",
+        "102",
+        "108",
+        "109",
+        "114",
+        "12",
+        "123",
+        "124",
+        "129",
+        "137",
+        "146",
+        "150",
+        "154",
+        "162",
+        "163",
+        "2",
+        "29",
+        "3",
+        "31",
+        "42",
+        "44",
+        "48",
+        "58",
+        "59",
+        "63",
+        "77",
+        "78",
+        "9",
+        "91",
+        "92",
+        "96"
+      ],
+      "vocabulario_tfidf": 17445
+    },
+    {
+      "semente": 42,
+      "parte": 2,
+      "treino_pares": 1241,
+      "teste_pares": 271,
+      "treino_grupos": [
+        "1",
+        "10",
+        "100",
+        "101",
+        "102",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "12",
+        "123",
+        "124",
+        "126",
+        "127",
+        "128",
+        "129",
+        "130",
+        "132",
+        "133",
+        "134",
+        "137",
+        "138",
+        "139",
+        "140",
+        "141",
+        "143",
+        "145",
+        "146",
+        "147",
+        "149",
+        "15",
+        "150",
+        "151",
+        "152",
+        "153",
+        "154",
+        "155",
+        "157",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "17",
+        "19",
+        "2",
+        "21",
+        "23",
+        "28",
+        "29",
+        "3",
+        "30",
+        "31",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "39",
+        "4",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "46",
+        "47",
+        "48",
+        "49",
+        "5",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "58",
+        "59",
+        "6",
+        "60",
+        "61",
+        "63",
+        "64",
+        "66",
+        "68",
+        "7",
+        "70",
+        "72",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "85",
+        "86",
+        "87",
+        "89",
+        "9",
+        "90",
+        "91",
+        "92",
+        "93",
+        "94",
+        "96",
+        "97",
+        "98",
+        "99"
+      ],
+      "teste_grupos": [
+        "103",
+        "120",
+        "121",
+        "122",
+        "125",
+        "13",
+        "131",
+        "135",
+        "136",
+        "14",
+        "142",
+        "144",
+        "148",
+        "156",
+        "158",
+        "18",
+        "20",
+        "27",
+        "38",
+        "45",
+        "50",
+        "56",
+        "57",
+        "62",
+        "65",
+        "67",
+        "69",
+        "73",
+        "83",
+        "88",
+        "95"
+      ],
+      "vocabulario_tfidf": 17686
+    },
+    {
+      "semente": 42,
+      "parte": 3,
+      "treino_pares": 1189,
+      "teste_pares": 323,
+      "treino_grupos": [
+        "1",
+        "10",
+        "102",
+        "103",
+        "107",
+        "108",
+        "109",
+        "110",
+        "112",
+        "113",
+        "114",
+        "116",
+        "117",
+        "118",
+        "119",
+        "12",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "13",
+        "131",
+        "132",
+        "133",
+        "135",
+        "136",
+        "137",
+        "138",
+        "14",
+        "140",
+        "141",
+        "142",
+        "143",
+        "144",
+        "146",
+        "147",
+        "148",
+        "15",
+        "150",
+        "151",
+        "152",
+        "154",
+        "155",
+        "156",
+        "158",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "165",
+        "18",
+        "19",
+        "2",
+        "20",
+        "23",
+        "27",
+        "29",
+        "3",
+        "31",
+        "33",
+        "34",
+        "35",
+        "36",
+        "38",
+        "4",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "48",
+        "49",
+        "5",
+        "50",
+        "51",
+        "52",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "6",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "69",
+        "70",
+        "72",
+        "73",
+        "74",
+        "75",
+        "77",
+        "78",
+        "80",
+        "81",
+        "83",
+        "87",
+        "88",
+        "89",
+        "9",
+        "90",
+        "91",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99"
+      ],
+      "teste_grupos": [
+        "100",
+        "101",
+        "104",
+        "105",
+        "106",
+        "111",
+        "115",
+        "130",
+        "134",
+        "139",
+        "145",
+        "149",
+        "153",
+        "157",
+        "164",
+        "17",
+        "21",
+        "28",
+        "30",
+        "37",
+        "39",
+        "47",
+        "53",
+        "54",
+        "60",
+        "68",
+        "7",
+        "76",
+        "79",
+        "85",
+        "86"
+      ],
+      "vocabulario_tfidf": 17208
+    },
+    {
+      "semente": 42,
+      "parte": 4,
+      "treino_pares": 1223,
+      "teste_pares": 289,
+      "treino_grupos": [
+        "1",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "12",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "13",
+        "130",
+        "131",
+        "132",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "139",
+        "14",
+        "140",
+        "142",
+        "144",
+        "145",
+        "146",
+        "148",
+        "149",
+        "15",
+        "150",
+        "153",
+        "154",
+        "156",
+        "157",
+        "158",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "17",
+        "18",
+        "2",
+        "20",
+        "21",
+        "23",
+        "27",
+        "28",
+        "29",
+        "3",
+        "30",
+        "31",
+        "33",
+        "34",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "47",
+        "48",
+        "50",
+        "51",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "6",
+        "60",
+        "62",
+        "63",
+        "64",
+        "65",
+        "67",
+        "68",
+        "69",
+        "7",
+        "73",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "83",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "9",
+        "91",
+        "92",
+        "93",
+        "95",
+        "96",
+        "98"
+      ],
+      "teste_grupos": [
+        "10",
+        "112",
+        "118",
+        "119",
+        "133",
+        "141",
+        "143",
+        "147",
+        "151",
+        "152",
+        "155",
+        "165",
+        "19",
+        "35",
+        "36",
+        "4",
+        "46",
+        "49",
+        "5",
+        "52",
+        "61",
+        "66",
+        "70",
+        "72",
+        "74",
+        "75",
+        "90",
+        "94",
+        "97",
+        "99"
+      ],
+      "vocabulario_tfidf": 17342
+    },
+    {
+      "semente": 123,
+      "parte": 0,
+      "treino_pares": 1211,
+      "teste_pares": 301,
+      "treino_grupos": [
+        "1",
+        "10",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "107",
+        "108",
+        "109",
+        "110",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "119",
+        "12",
+        "120",
+        "122",
+        "123",
+        "124",
+        "126",
+        "127",
+        "129",
+        "130",
+        "131",
+        "134",
+        "135",
+        "136",
+        "139",
+        "14",
+        "140",
+        "141",
+        "142",
+        "143",
+        "144",
+        "145",
+        "146",
+        "147",
+        "149",
+        "15",
+        "150",
+        "151",
+        "152",
+        "153",
+        "154",
+        "155",
+        "158",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "21",
+        "23",
+        "27",
+        "28",
+        "29",
+        "3",
+        "30",
+        "31",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "4",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "65",
+        "68",
+        "7",
+        "70",
+        "75",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "85",
+        "87",
+        "88",
+        "9",
+        "90",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99"
+      ],
+      "teste_grupos": [
+        "106",
+        "111",
+        "118",
+        "121",
+        "125",
+        "128",
+        "13",
+        "132",
+        "133",
+        "137",
+        "138",
+        "148",
+        "156",
+        "157",
+        "39",
+        "40",
+        "5",
+        "56",
+        "6",
+        "64",
+        "66",
+        "67",
+        "69",
+        "72",
+        "73",
+        "74",
+        "76",
+        "83",
+        "86",
+        "89",
+        "91"
+      ],
+      "vocabulario_tfidf": 17373
+    },
+    {
+      "semente": 123,
+      "parte": 1,
+      "treino_pares": 1212,
+      "teste_pares": 300,
+      "treino_grupos": [
+        "10",
+        "100",
+        "101",
+        "104",
+        "105",
+        "106",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "115",
+        "116",
+        "118",
+        "119",
+        "12",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "127",
+        "128",
+        "129",
+        "13",
+        "130",
+        "132",
+        "133",
+        "135",
+        "136",
+        "137",
+        "138",
+        "139",
+        "14",
+        "142",
+        "143",
+        "144",
+        "145",
+        "146",
+        "147",
+        "148",
+        "149",
+        "15",
+        "150",
+        "151",
+        "152",
+        "155",
+        "156",
+        "157",
+        "158",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "18",
+        "19",
+        "2",
+        "20",
+        "21",
+        "23",
+        "27",
+        "28",
+        "30",
+        "31",
+        "33",
+        "39",
+        "4",
+        "40",
+        "41",
+        "43",
+        "44",
+        "45",
+        "46",
+        "49",
+        "5",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "6",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "81",
+        "83",
+        "86",
+        "88",
+        "89",
+        "9",
+        "90",
+        "91",
+        "92",
+        "93",
+        "94",
+        "96",
+        "97",
+        "98"
+      ],
+      "teste_grupos": [
+        "1",
+        "102",
+        "103",
+        "107",
+        "114",
+        "117",
+        "120",
+        "126",
+        "131",
+        "134",
+        "140",
+        "141",
+        "153",
+        "154",
+        "17",
+        "29",
+        "3",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "42",
+        "47",
+        "48",
+        "7",
+        "80",
+        "85",
+        "87",
+        "95",
+        "99"
+      ],
+      "vocabulario_tfidf": 17490
+    },
+    {
+      "semente": 123,
+      "parte": 2,
+      "treino_pares": 1193,
+      "teste_pares": 319,
+      "treino_grupos": [
+        "1",
+        "100",
+        "101",
+        "102",
+        "103",
+        "105",
+        "106",
+        "107",
+        "108",
+        "111",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "12",
+        "120",
+        "121",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "13",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "140",
+        "141",
+        "142",
+        "143",
+        "144",
+        "147",
+        "148",
+        "15",
+        "151",
+        "152",
+        "153",
+        "154",
+        "155",
+        "156",
+        "157",
+        "158",
+        "160",
+        "162",
+        "163",
+        "164",
+        "17",
+        "18",
+        "2",
+        "20",
+        "21",
+        "23",
+        "29",
+        "3",
+        "30",
+        "31",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "4",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "5",
+        "51",
+        "52",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "6",
+        "61",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "7",
+        "70",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "80",
+        "83",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "9",
+        "90",
+        "91",
+        "93",
+        "94",
+        "95",
+        "97",
+        "98",
+        "99"
+      ],
+      "teste_grupos": [
+        "10",
+        "104",
+        "109",
+        "110",
+        "112",
+        "119",
+        "122",
+        "123",
+        "139",
+        "14",
+        "145",
+        "146",
+        "149",
+        "150",
+        "159",
+        "161",
+        "165",
+        "19",
+        "27",
+        "28",
+        "50",
+        "53",
+        "54",
+        "60",
+        "62",
+        "77",
+        "78",
+        "79",
+        "81",
+        "92",
+        "96"
+      ],
+      "vocabulario_tfidf": 17251
+    },
+    {
+      "semente": 123,
+      "parte": 3,
+      "treino_pares": 1231,
+      "teste_pares": 281,
+      "treino_grupos": [
+        "1",
+        "10",
+        "100",
+        "102",
+        "103",
+        "104",
+        "106",
+        "107",
+        "109",
+        "110",
+        "111",
+        "112",
+        "114",
+        "115",
+        "117",
+        "118",
+        "119",
+        "120",
+        "121",
+        "122",
+        "123",
+        "125",
+        "126",
+        "128",
+        "129",
+        "13",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "137",
+        "138",
+        "139",
+        "14",
+        "140",
+        "141",
+        "142",
+        "144",
+        "145",
+        "146",
+        "148",
+        "149",
+        "15",
+        "150",
+        "151",
+        "153",
+        "154",
+        "155",
+        "156",
+        "157",
+        "159",
+        "160",
+        "161",
+        "162",
+        "165",
+        "17",
+        "18",
+        "19",
+        "23",
+        "27",
+        "28",
+        "29",
+        "3",
+        "30",
+        "31",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "42",
+        "43",
+        "45",
+        "47",
+        "48",
+        "5",
+        "50",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "59",
+        "6",
+        "60",
+        "62",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "7",
+        "70",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "83",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "91",
+        "92",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99"
+      ],
+      "teste_grupos": [
+        "101",
+        "105",
+        "108",
+        "113",
+        "116",
+        "12",
+        "124",
+        "127",
+        "130",
+        "136",
+        "143",
+        "147",
+        "152",
+        "158",
+        "163",
+        "164",
+        "2",
+        "20",
+        "21",
+        "33",
+        "4",
+        "41",
+        "44",
+        "46",
+        "49",
+        "51",
+        "58",
+        "61",
+        "63",
+        "9",
+        "93"
+      ],
+      "vocabulario_tfidf": 17664
+    },
+    {
+      "semente": 123,
+      "parte": 4,
+      "treino_pares": 1201,
+      "teste_pares": 311,
+      "treino_grupos": [
+        "1",
+        "10",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "116",
+        "117",
+        "118",
+        "119",
+        "12",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128",
+        "13",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "136",
+        "137",
+        "138",
+        "139",
+        "14",
+        "140",
+        "141",
+        "143",
+        "145",
+        "146",
+        "147",
+        "148",
+        "149",
+        "150",
+        "152",
+        "153",
+        "154",
+        "156",
+        "157",
+        "158",
+        "159",
+        "161",
+        "163",
+        "164",
+        "165",
+        "17",
+        "19",
+        "2",
+        "20",
+        "21",
+        "27",
+        "28",
+        "29",
+        "3",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "4",
+        "40",
+        "41",
+        "42",
+        "44",
+        "46",
+        "47",
+        "48",
+        "49",
+        "5",
+        "50",
+        "51",
+        "53",
+        "54",
+        "56",
+        "58",
+        "6",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "66",
+        "67",
+        "69",
+        "7",
+        "72",
+        "73",
+        "74",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "83",
+        "85",
+        "86",
+        "87",
+        "89",
+        "9",
+        "91",
+        "92",
+        "93",
+        "95",
+        "96",
+        "99"
+      ],
+      "teste_grupos": [
+        "100",
+        "115",
+        "129",
+        "135",
+        "142",
+        "144",
+        "15",
+        "151",
+        "155",
+        "160",
+        "162",
+        "18",
+        "23",
+        "30",
+        "31",
+        "43",
+        "45",
+        "52",
+        "55",
+        "57",
+        "59",
+        "65",
+        "68",
+        "70",
+        "75",
+        "88",
+        "90",
+        "94",
+        "97",
+        "98"
+      ],
+      "vocabulario_tfidf": 17433
+    },
+    {
+      "semente": 2026,
+      "parte": 0,
+      "treino_pares": 1176,
+      "teste_pares": 336,
+      "treino_grupos": [
+        "1",
+        "10",
+        "100",
+        "101",
+        "102",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "114",
+        "115",
+        "117",
+        "118",
+        "119",
+        "12",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "128",
+        "129",
+        "13",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "136",
+        "137",
+        "139",
+        "14",
+        "142",
+        "143",
+        "144",
+        "146",
+        "149",
+        "15",
+        "150",
+        "152",
+        "153",
+        "154",
+        "155",
+        "157",
+        "158",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "18",
+        "19",
+        "2",
+        "20",
+        "21",
+        "23",
+        "27",
+        "29",
+        "3",
+        "30",
+        "31",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "5",
+        "51",
+        "52",
+        "53",
+        "55",
+        "56",
+        "57",
+        "58",
+        "6",
+        "60",
+        "61",
+        "62",
+        "63",
+        "65",
+        "66",
+        "67",
+        "68",
+        "70",
+        "72",
+        "74",
+        "75",
+        "78",
+        "79",
+        "80",
+        "81",
+        "83",
+        "85",
+        "86",
+        "87",
+        "88",
+        "9",
+        "91",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "98"
+      ],
+      "teste_grupos": [
+        "103",
+        "113",
+        "116",
+        "120",
+        "127",
+        "135",
+        "138",
+        "140",
+        "141",
+        "145",
+        "147",
+        "148",
+        "151",
+        "156",
+        "165",
+        "17",
+        "28",
+        "4",
+        "50",
+        "54",
+        "59",
+        "64",
+        "69",
+        "7",
+        "73",
+        "76",
+        "77",
+        "89",
+        "90",
+        "97",
+        "99"
+      ],
+      "vocabulario_tfidf": 16832
+    },
+    {
+      "semente": 2026,
+      "parte": 1,
+      "treino_pares": 1235,
+      "teste_pares": 277,
+      "treino_grupos": [
+        "10",
+        "100",
+        "101",
+        "103",
+        "105",
+        "107",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "12",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "13",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "136",
+        "138",
+        "139",
+        "140",
+        "141",
+        "142",
+        "143",
+        "144",
+        "145",
+        "146",
+        "147",
+        "148",
+        "149",
+        "15",
+        "151",
+        "152",
+        "154",
+        "155",
+        "156",
+        "158",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "17",
+        "18",
+        "2",
+        "21",
+        "23",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "33",
+        "35",
+        "36",
+        "39",
+        "4",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "47",
+        "48",
+        "50",
+        "51",
+        "54",
+        "55",
+        "57",
+        "58",
+        "59",
+        "6",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "7",
+        "70",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "85",
+        "86",
+        "87",
+        "89",
+        "9",
+        "90",
+        "91",
+        "93",
+        "94",
+        "96",
+        "97",
+        "98",
+        "99"
+      ],
+      "teste_grupos": [
+        "1",
+        "102",
+        "104",
+        "106",
+        "108",
+        "114",
+        "137",
+        "14",
+        "150",
+        "153",
+        "157",
+        "159",
+        "19",
+        "20",
+        "3",
+        "34",
+        "37",
+        "38",
+        "46",
+        "49",
+        "5",
+        "52",
+        "53",
+        "56",
+        "60",
+        "72",
+        "81",
+        "83",
+        "88",
+        "92",
+        "95"
+      ],
+      "vocabulario_tfidf": 17714
+    },
+    {
+      "semente": 2026,
+      "parte": 2,
+      "treino_pares": 1207,
+      "teste_pares": 305,
+      "treino_grupos": [
+        "1",
+        "10",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "12",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "14",
+        "140",
+        "141",
+        "142",
+        "143",
+        "144",
+        "145",
+        "147",
+        "148",
+        "149",
+        "15",
+        "150",
+        "151",
+        "152",
+        "153",
+        "154",
+        "156",
+        "157",
+        "158",
+        "159",
+        "162",
+        "164",
+        "165",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "21",
+        "27",
+        "28",
+        "3",
+        "30",
+        "34",
+        "36",
+        "37",
+        "38",
+        "4",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "48",
+        "49",
+        "5",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "64",
+        "66",
+        "67",
+        "69",
+        "7",
+        "70",
+        "72",
+        "73",
+        "75",
+        "76",
+        "77",
+        "79",
+        "80",
+        "81",
+        "83",
+        "85",
+        "87",
+        "88",
+        "89",
+        "9",
+        "90",
+        "91",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "99"
+      ],
+      "teste_grupos": [
+        "100",
+        "111",
+        "117",
+        "118",
+        "119",
+        "13",
+        "130",
+        "139",
+        "146",
+        "155",
+        "160",
+        "161",
+        "163",
+        "23",
+        "29",
+        "31",
+        "33",
+        "35",
+        "39",
+        "40",
+        "41",
+        "47",
+        "55",
+        "6",
+        "63",
+        "65",
+        "68",
+        "74",
+        "78",
+        "86",
+        "98"
+      ],
+      "vocabulario_tfidf": 17637
+    },
+    {
+      "semente": 2026,
+      "parte": 3,
+      "treino_pares": 1211,
+      "teste_pares": 301,
+      "treino_grupos": [
+        "1",
+        "10",
+        "100",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "108",
+        "111",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "13",
+        "130",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "139",
+        "14",
+        "140",
+        "141",
+        "142",
+        "143",
+        "145",
+        "146",
+        "147",
+        "148",
+        "149",
+        "150",
+        "151",
+        "153",
+        "154",
+        "155",
+        "156",
+        "157",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "17",
+        "19",
+        "20",
+        "21",
+        "23",
+        "28",
+        "29",
+        "3",
+        "31",
+        "33",
+        "34",
+        "35",
+        "37",
+        "38",
+        "39",
+        "4",
+        "40",
+        "41",
+        "42",
+        "43",
+        "46",
+        "47",
+        "49",
+        "5",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "6",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "68",
+        "69",
+        "7",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "83",
+        "86",
+        "88",
+        "89",
+        "90",
+        "92",
+        "93",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99"
+      ],
+      "teste_grupos": [
+        "101",
+        "107",
+        "109",
+        "110",
+        "112",
+        "12",
+        "121",
+        "128",
+        "129",
+        "131",
+        "132",
+        "133",
+        "144",
+        "15",
+        "152",
+        "158",
+        "18",
+        "2",
+        "27",
+        "30",
+        "36",
+        "44",
+        "45",
+        "48",
+        "67",
+        "70",
+        "85",
+        "87",
+        "9",
+        "91",
+        "94"
+      ],
+      "vocabulario_tfidf": 17673
+    },
+    {
+      "semente": 2026,
+      "parte": 4,
+      "treino_pares": 1219,
+      "teste_pares": 293,
+      "treino_grupos": [
+        "1",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "116",
+        "117",
+        "118",
+        "119",
+        "12",
+        "120",
+        "121",
+        "127",
+        "128",
+        "129",
+        "13",
+        "130",
+        "131",
+        "132",
+        "133",
+        "135",
+        "137",
+        "138",
+        "139",
+        "14",
+        "140",
+        "141",
+        "144",
+        "145",
+        "146",
+        "147",
+        "148",
+        "15",
+        "150",
+        "151",
+        "152",
+        "153",
+        "155",
+        "156",
+        "157",
+        "158",
+        "159",
+        "160",
+        "161",
+        "163",
+        "165",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "23",
+        "27",
+        "28",
+        "29",
+        "3",
+        "30",
+        "31",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "4",
+        "40",
+        "41",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "5",
+        "50",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "59",
+        "6",
+        "60",
+        "63",
+        "64",
+        "65",
+        "67",
+        "68",
+        "69",
+        "7",
+        "70",
+        "72",
+        "73",
+        "74",
+        "76",
+        "77",
+        "78",
+        "81",
+        "83",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "9",
+        "90",
+        "91",
+        "92",
+        "94",
+        "95",
+        "97",
+        "98",
+        "99"
+      ],
+      "teste_grupos": [
+        "10",
+        "105",
+        "115",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "134",
+        "136",
+        "142",
+        "143",
+        "149",
+        "154",
+        "162",
+        "164",
+        "21",
+        "42",
+        "43",
+        "51",
+        "57",
+        "58",
+        "61",
+        "62",
+        "66",
+        "75",
+        "79",
+        "80",
+        "93",
+        "96"
+      ],
+      "vocabulario_tfidf": 17400
+    }
+  ],
+  "exemplos": {
+    "completo_erra_tres_vezes": [
+      {
+        "par_id": 0,
+        "documento": "1",
+        "original": "O que chamou a atenção das autoridades foi o aumento no número de ataques em relação aos outros anos.",
+        "simplificada": "O aumento no número de ataques em relação aos outros anos chamou a atenção das autoridades.",
+        "n_original": 19,
+        "n_simplificada": 16,
+        "atributos_original": [
+          19.0,
+          4.315789473684211,
+          0.2631578947368421,
+          0.9473684210526315,
+          6.216315789473685,
+          4.732,
+          0.0,
+          0.0,
+          5.1987499999999995,
+          4.688000000000001,
+          2.111111111111111,
+          9.0,
+          2.526315789473684,
+          5.0,
+          0.05263157894736842,
+          0.10526315789473684,
+          0.10526315789473684,
+          0.0
+        ],
+        "atributos_simplificada": [
+          16.0,
+          4.6875,
+          0.3125,
+          1.0,
+          6.03875,
+          4.720000000000001,
+          0.0,
+          0.0,
+          5.19875,
+          4.688000000000001,
+          2.2666666666666666,
+          10.0,
+          2.75,
+          5.0,
+          0.0,
+          0.0625,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            3.0,
+            3.0,
+            3.0
+          ],
+          "superficie": [
+            -0.6214893161733108,
+            -0.5541031557165984,
+            -0.4816360944928548
+          ],
+          "lexico": [
+            -0.2371183061869213,
+            -0.39555870179916847,
+            -0.3064304540659671
+          ],
+          "sintaxe": [
+            -0.7280114312738593,
+            -0.9112065148206487,
+            -0.7555538869492138
+          ],
+          "superficie_lexico": [
+            -0.20841033718831337,
+            -0.3152036617134543,
+            -0.22046658973894612
+          ],
+          "superficie_sintaxe": [
+            -1.093990627395089,
+            -1.265631170871313,
+            -1.2624365695280853
+          ],
+          "lexico_sintaxe": [
+            -0.9542278075080816,
+            -0.9414109737706965,
+            -1.086942075463741
+          ],
+          "completo": [
+            -0.6373592450379103,
+            -1.0288246366541494,
+            -0.8421023516081435
+          ],
+          "tfidf": [
+            0.587582141169494,
+            0.7432876796653728,
+            0.7312292516903152
+          ],
+          "hibrido": [
+            0.7827562062887146,
+            0.12429405284558792,
+            0.20019543255700725
+          ]
+        }
+      },
+      {
+        "par_id": 4,
+        "documento": "2",
+        "original": "É muito mais barato do que adotar outra medida preventiva -- avalia Arns.",
+        "simplificada": "É muito mais barato do que adotar outra medida para evitar os males causados pelo sol -- avalia Arns.",
+        "n_original": 12,
+        "n_simplificada": 18,
+        "atributos_original": [
+          12.0,
+          4.833333333333333,
+          0.08333333333333333,
+          1.0,
+          5.343333333333334,
+          3.766,
+          0.08333333333333333,
+          0.0,
+          4.871428571428571,
+          3.796,
+          2.090909090909091,
+          7.0,
+          2.4166666666666665,
+          4.0,
+          0.16666666666666666,
+          0.25,
+          0.08333333333333333,
+          0.0
+        ],
+        "atributos_simplificada": [
+          18.0,
+          4.444444444444445,
+          0.05555555555555555,
+          1.0,
+          5.458333333333333,
+          3.7239999999999998,
+          0.05555555555555555,
+          0.0,
+          4.801,
+          3.7479999999999998,
+          2.235294117647059,
+          13.0,
+          3.6666666666666665,
+          8.0,
+          0.2222222222222222,
+          0.2777777777777778,
+          0.05555555555555555,
+          0.05555555555555555
+        ],
+        "margens": {
+          "regra_comprimento": [
+            -6.0,
+            -6.0,
+            -6.0
+          ],
+          "superficie": [
+            -0.12305703058630794,
+            -0.06333283800334391,
+            -0.07403939629008341
+          ],
+          "lexico": [
+            0.03812789582335552,
+            0.00397658917185878,
+            0.03628996040701388
+          ],
+          "sintaxe": [
+            -0.0851497735217085,
+            -0.07700438043976007,
+            -0.1436949065844182
+          ],
+          "superficie_lexico": [
+            -0.8830086369036646,
+            -0.5170785555644475,
+            -0.8331603392818137
+          ],
+          "superficie_sintaxe": [
+            0.2599312323206925,
+            0.21624762075847306,
+            0.22683777327788512
+          ],
+          "lexico_sintaxe": [
+            -0.5773583834616771,
+            -0.5594009134799852,
+            -0.666503683300878
+          ],
+          "completo": [
+            -0.47268891279697467,
+            -0.5606263060506024,
+            -0.5192850493456346
+          ],
+          "tfidf": [
+            -1.66929648592636,
+            -1.7495254399098967,
+            -1.5840354853647247
+          ],
+          "hibrido": [
+            -2.3783334445544857,
+            -2.6709122321664305,
+            -2.278595867700693
+          ]
+        }
+      },
+      {
+        "par_id": 6,
+        "documento": "2",
+        "original": "A retirada de chapéus e bonés da cabeça em ambientes fechados.",
+        "simplificada": "Retirar chapéus e bonés da cabeça em ambientes fechados.",
+        "n_original": 11,
+        "n_simplificada": 9,
+        "atributos_original": [
+          11.0,
+          4.636363636363637,
+          0.36363636363636365,
+          1.0,
+          5.6036363636363635,
+          3.54,
+          0.0,
+          0.0,
+          4.123333333333334,
+          3.295,
+          1.6,
+          4.0,
+          2.090909090909091,
+          4.0,
+          0.09090909090909091,
+          0.18181818181818182,
+          0.0,
+          0.0
+        ],
+        "atributos_simplificada": [
+          9.0,
+          5.222222222222222,
+          0.4444444444444444,
+          1.0,
+          5.16,
+          3.442,
+          0.0,
+          0.0,
+          4.24,
+          3.4779999999999998,
+          1.5,
+          3.0,
+          2.2222222222222223,
+          4.0,
+          0.1111111111111111,
+          0.3333333333333333,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "superficie": [
+            -0.8534218660072095,
+            -0.6409401329998035,
+            -0.9188223797663791
+          ],
+          "lexico": [
+            -0.32606237196578164,
+            -0.17088082999247456,
+            -0.7577746996970002
+          ],
+          "sintaxe": [
+            0.3430856234453117,
+            0.04120909450851225,
+            0.15000460124318446
+          ],
+          "superficie_lexico": [
+            -0.082002999471744,
+            -0.12272318108930547,
+            -0.6285382692870004
+          ],
+          "superficie_sintaxe": [
+            -0.3165496693252444,
+            -0.6081513893631777,
+            -0.39745213327628826
+          ],
+          "lexico_sintaxe": [
+            -0.07756234847808474,
+            -0.11889559315080547,
+            -0.7818679091910902
+          ],
+          "completo": [
+            -0.05086094703533134,
+            -0.12654775954044772,
+            -0.6276239226347168
+          ],
+          "tfidf": [
+            -0.9164291298675671,
+            -0.7328141050846307,
+            -0.7329785301792932
+          ],
+          "hibrido": [
+            -0.28381597837853484,
+            -0.0692375280015961,
+            -0.533051443199472
+          ]
+        }
+      },
+      {
+        "par_id": 15,
+        "documento": "3",
+        "original": "Toda a operação teria sido armada para vingar a morte de um companheiro em um atentado a bomba.",
+        "simplificada": "Toda a operação teria sido preparada para vingar a morte de um companheiro em um atentado a bomba.",
+        "n_original": 18,
+        "n_simplificada": 18,
+        "atributos_original": [
+          18.0,
+          4.277777777777778,
+          0.16666666666666666,
+          0.8333333333333334,
+          5.925,
+          4.156,
+          0.0,
+          0.0,
+          4.505714285714285,
+          3.962,
+          1.7647058823529411,
+          3.0,
+          2.888888888888889,
+          6.0,
+          0.05555555555555555,
+          0.2222222222222222,
+          0.0,
+          0.16666666666666666
+        ],
+        "atributos_simplificada": [
+          18.0,
+          4.444444444444445,
+          0.2222222222222222,
+          0.8333333333333334,
+          5.924444444444443,
+          4.149,
+          0.0,
+          0.0,
+          4.5042857142857144,
+          3.962,
+          1.7647058823529411,
+          3.0,
+          2.888888888888889,
+          6.0,
+          0.05555555555555555,
+          0.2222222222222222,
+          0.0,
+          0.16666666666666666
+        ],
+        "margens": {
+          "regra_comprimento": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "superficie": [
+            -0.3262496173386684,
+            -0.3947664485985739,
+            -0.3420468602543738
+          ],
+          "lexico": [
+            -0.007566269744473291,
+            -0.00867944423535513,
+            -0.007569368978050253
+          ],
+          "sintaxe": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "superficie_lexico": [
+            -0.0704610165956505,
+            -0.10068873309389317,
+            -0.11792739619977036
+          ],
+          "superficie_sintaxe": [
+            -0.32898291891724474,
+            -0.4138810866836219,
+            -0.3584504983531272
+          ],
+          "lexico_sintaxe": [
+            -0.00718730025236471,
+            -0.008663704463370902,
+            -0.006853755979233078
+          ],
+          "completo": [
+            -0.12788480159349744,
+            -0.0972349140118918,
+            -0.1100141146587569
+          ],
+          "tfidf": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hibrido": [
+            -0.09153948808195933,
+            -0.20540150477598937,
+            -0.1955087051045616
+          ]
+        }
+      },
+      {
+        "par_id": 22,
+        "documento": "4",
+        "original": "O secretário estimou que a clonagem pode ser o destino de até 40% dos veículos roubados.",
+        "simplificada": "O secretário calculou que a clonagem pode ser o destino de até 40% dos veículos roubados.",
+        "n_original": 15,
+        "n_simplificada": 15,
+        "atributos_original": [
+          15.0,
+          4.6,
+          0.4,
+          0.9333333333333333,
+          5.829333333333333,
+          3.396,
+          0.0,
+          0.0,
+          4.367142857142857,
+          3.2079999999999997,
+          1.7272727272727273,
+          4.0,
+          2.8125,
+          5.0,
+          0.1875,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "atributos_simplificada": [
+          15.0,
+          4.666666666666667,
+          0.4,
+          0.9333333333333333,
+          5.817999999999999,
+          3.396,
+          0.06666666666666667,
+          0.0,
+          4.3428571428571425,
+          3.14,
+          1.7272727272727273,
+          4.0,
+          2.8125,
+          5.0,
+          0.1875,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "superficie": [
+            -0.14644571832844785,
+            -0.07133775204426865,
+            -0.10891698016228257
+          ],
+          "lexico": [
+            -0.2141579428294612,
+            -0.30035597599234476,
+            -0.38969919160186073
+          ],
+          "sintaxe": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "superficie_lexico": [
+            -0.428472754332925,
+            -0.3600733251814042,
+            -0.45060071616787073
+          ],
+          "superficie_sintaxe": [
+            -0.15859851129823482,
+            -0.11620872340851077,
+            -0.12663521656198887
+          ],
+          "lexico_sintaxe": [
+            -0.27361558562985094,
+            -0.29879080082451615,
+            -0.4079773842233304
+          ],
+          "completo": [
+            -0.4133851852728958,
+            -0.35633108723784956,
+            -0.5121022031391556
+          ],
+          "tfidf": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hibrido": [
+            -0.46426199385216127,
+            -0.19012882309912688,
+            -0.4090813141197072
+          ]
+        }
+      }
+    ],
+    "completo_corrige_superficie": [
+      {
+        "par_id": 11,
+        "documento": "2",
+        "original": "O foco principal da resistência vem dos próprios estudantes:",
+        "simplificada": "A principal resistência vem dos próprios estudantes:",
+        "n_original": 9,
+        "n_simplificada": 7,
+        "atributos_original": [
+          9.0,
+          5.666666666666667,
+          0.4444444444444444,
+          1.0,
+          5.695555555555556,
+          4.788,
+          0.0,
+          0.0,
+          5.054,
+          4.792,
+          2.0,
+          4.0,
+          1.6666666666666667,
+          3.0,
+          0.0,
+          0.1111111111111111,
+          0.0,
+          0.0
+        ],
+        "atributos_simplificada": [
+          7.0,
+          6.428571428571429,
+          0.5714285714285714,
+          1.0,
+          5.6242857142857146,
+          4.7860000000000005,
+          0.0,
+          0.0,
+          5.115,
+          4.798,
+          1.6666666666666667,
+          3.0,
+          1.4285714285714286,
+          2.0,
+          0.0,
+          0.14285714285714285,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "superficie": [
+            -1.1982451951065907,
+            -0.9415239811951699,
+            -1.2616117893316567
+          ],
+          "lexico": [
+            -0.02025798257073791,
+            0.02212462274787315,
+            -0.12860210729677854
+          ],
+          "sintaxe": [
+            0.17787676278758893,
+            0.09854833759981335,
+            0.11358186373455523
+          ],
+          "superficie_lexico": [
+            -0.14973465347523715,
+            -0.07961769464070081,
+            -0.17044888535555003
+          ],
+          "superficie_sintaxe": [
+            -0.946776670526043,
+            -0.9741317944573408,
+            -1.076195378412864
+          ],
+          "lexico_sintaxe": [
+            0.518812369171509,
+            0.3754457619687672,
+            0.3850505712488065
+          ],
+          "completo": [
+            0.0021221306058838013,
+            0.09067638135469658,
+            0.0730606541129358
+          ],
+          "tfidf": [
+            0.26403921850317263,
+            -0.03299938852972696,
+            -0.0031401902237816496
+          ],
+          "hibrido": [
+            0.511987058875598,
+            0.7443919619857206,
+            0.5315505052169108
+          ]
+        }
+      },
+      {
+        "par_id": 13,
+        "documento": "3",
+        "original": "Para complicar ainda mais a situação dos militares dos EUA no Iraque, uma nova denúncia de massacre de civis por suas tropas veio à tona ontem.",
+        "simplificada": "Uma nova denúncia de matança de civis por tropas dos EUA surgiu ontem, para complicar ainda mais a situação dos militares americanos no Iraque.",
+        "n_original": 26,
+        "n_simplificada": 24,
+        "atributos_original": [
+          26.0,
+          4.461538461538462,
+          0.19230769230769232,
+          0.9230769230769231,
+          5.758076923076922,
+          4.24,
+          0.0,
+          0.0,
+          4.923846153846153,
+          3.942,
+          3.48,
+          21.0,
+          2.230769230769231,
+          4.0,
+          0.038461538461538464,
+          0.07692307692307693,
+          0.0,
+          0.0
+        ],
+        "atributos_simplificada": [
+          24.0,
+          4.916666666666667,
+          0.25,
+          0.9166666666666666,
+          5.722083333333333,
+          4.33,
+          0.0,
+          0.0,
+          4.92076923076923,
+          3.738,
+          2.217391304347826,
+          9.0,
+          2.5416666666666665,
+          4.0,
+          0.041666666666666664,
+          0.08333333333333333,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "superficie": [
+            -0.5562920050521096,
+            -0.7139481922630758,
+            -0.5119081113582237
+          ],
+          "lexico": [
+            -0.1939287076337853,
+            -0.21909228974777847,
+            -0.21987845646897652
+          ],
+          "sintaxe": [
+            0.8904105782334052,
+            0.9176379452448656,
+            0.8285417925587525
+          ],
+          "superficie_lexico": [
+            -0.2484222872826378,
+            -0.31749051971627795,
+            -0.3312106086191635
+          ],
+          "superficie_sintaxe": [
+            0.24446450665040864,
+            -0.07210471038480872,
+            0.13143390480122838
+          ],
+          "lexico_sintaxe": [
+            0.9600193304735244,
+            0.9457312665050812,
+            0.9181603699191658
+          ],
+          "completo": [
+            0.6094156181787759,
+            0.4573951475397689,
+            0.4392408678726456
+          ],
+          "tfidf": [
+            0.7480047539711715,
+            0.907729417475363,
+            0.947670659375177
+          ],
+          "hibrido": [
+            0.5710785784798502,
+            0.5951564696100916,
+            0.6184300971872603
+          ]
+        }
+      },
+      {
+        "par_id": 16,
+        "documento": "3",
+        "original": "O premier classificou o episódio de \"crime horrível\".",
+        "simplificada": "O primeiro-ministro classificou a operação de \"crime horrível\".",
+        "n_original": 8,
+        "n_simplificada": 8,
+        "atributos_original": [
+          8.0,
+          5.375,
+          0.5,
+          0.875,
+          5.57,
+          3.707,
+          0.0,
+          0.0,
+          4.388,
+          3.704,
+          1.2857142857142858,
+          2.0,
+          1.75,
+          3.0,
+          0.0,
+          0.125,
+          0.0,
+          0.0
+        ],
+        "atributos_simplificada": [
+          8.0,
+          6.5,
+          0.5,
+          1.0,
+          5.755000000000001,
+          4.354,
+          0.0,
+          0.0,
+          4.585,
+          3.9859999999999998,
+          1.2857142857142858,
+          2.0,
+          1.75,
+          3.0,
+          0.0,
+          0.125,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "superficie": [
+            -3.0056717625576908,
+            -2.676510637218203,
+            -1.828453318601949
+          ],
+          "lexico": [
+            1.235477341776991,
+            1.4535136372383106,
+            1.2987823927187168
+          ],
+          "sintaxe": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "superficie_lexico": [
+            -0.5344435242209369,
+            0.9102191522192885,
+            0.2911200850431803
+          ],
+          "superficie_sintaxe": [
+            -3.125913883181054,
+            -2.9279964703504033,
+            -2.836577581206777
+          ],
+          "lexico_sintaxe": [
+            1.6557365902868502,
+            1.4937695350788336,
+            1.6405892587892883
+          ],
+          "completo": [
+            0.00019096609494889671,
+            1.133219603211819,
+            0.4218114814114151
+          ],
+          "tfidf": [
+            -0.42572080653113187,
+            -0.9322722085020084,
+            -0.8951698184132398
+          ],
+          "hibrido": [
+            -0.9280864590984995,
+            0.3426145227376957,
+            -0.3725049914847929
+          ]
+        }
+      },
+      {
+        "par_id": 20,
+        "documento": "4",
+        "original": "Blitze, barreiras e operações em profusão foram insuficientes para conter um crescimento de 11,12% em relação a março de 2006.",
+        "simplificada": "Fiscalizações policiais, barreiras e operações em grande quantidade foram pouco para conter um crescimento de 11,12% quando comparado com março de 2006.",
+        "n_original": 18,
+        "n_simplificada": 20,
+        "atributos_original": [
+          18.0,
+          5.277777777777778,
+          0.3333333333333333,
+          0.8888888888888888,
+          5.624444444444445,
+          3.223,
+          0.1111111111111111,
+          0.0,
+          4.38125,
+          3.223,
+          1.9411764705882353,
+          7.0,
+          2.95,
+          6.0,
+          0.05,
+          0.1,
+          0.0,
+          0.0
+        ],
+        "atributos_simplificada": [
+          20.0,
+          5.95,
+          0.35,
+          0.95,
+          5.705,
+          4.138999999999999,
+          0.05,
+          0.0,
+          4.757499999999999,
+          4.131,
+          2.473684210526316,
+          11.0,
+          2.4545454545454546,
+          5.0,
+          0.045454545454545456,
+          0.13636363636363635,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            -2.0,
+            -2.0,
+            -2.0
+          ],
+          "superficie": [
+            -2.0090202161486466,
+            -1.1987377267962738,
+            -1.6217430433962388
+          ],
+          "lexico": [
+            3.1837569654644344,
+            2.524332242568512,
+            2.480310227915532
+          ],
+          "sintaxe": [
+            -0.4638895965540998,
+            -0.47561059154766494,
+            -0.4949056845286923
+          ],
+          "superficie_lexico": [
+            1.9250270644529692,
+            1.7308416774638165,
+            1.8175223323319987
+          ],
+          "superficie_sintaxe": [
+            -2.5508485988935163,
+            -2.2008847308070254,
+            -2.2290223283490995
+          ],
+          "lexico_sintaxe": [
+            2.5704394016420458,
+            2.0995891802554922,
+            2.0334963109019952
+          ],
+          "completo": [
+            1.4600459020169905,
+            1.3258065761176265,
+            1.7415665311949764
+          ],
+          "tfidf": [
+            2.834039276518361,
+            2.6566457650475983,
+            2.361024161065552
+          ],
+          "hibrido": [
+            4.080716493150294,
+            3.556780239260689,
+            3.6151215560307954
+          ]
+        }
+      },
+      {
+        "par_id": 21,
+        "documento": "4",
+        "original": "-- Propomos mudanças na legislação, com a numeração das peças dos carros que vão para desmanches.",
+        "simplificada": "-- Propomos mudanças na legislação, com a colocação de números nas peças dos carros que vão para desmanches.",
+        "n_original": 15,
+        "n_simplificada": 17,
+        "atributos_original": [
+          15.0,
+          5.2,
+          0.3333333333333333,
+          1.0,
+          5.438666666666666,
+          3.066,
+          0.13333333333333333,
+          0.0,
+          4.08125,
+          2.452,
+          2.142857142857143,
+          8.0,
+          3.2,
+          6.0,
+          0.06666666666666667,
+          0.13333333333333333,
+          0.06666666666666667,
+          0.0
+        ],
+        "atributos_simplificada": [
+          17.0,
+          5.117647058823529,
+          0.35294117647058826,
+          1.0,
+          5.556470588235293,
+          3.6100000000000003,
+          0.11764705882352941,
+          0.0,
+          4.243333333333334,
+          2.558,
+          2.1875,
+          10.0,
+          3.588235294117647,
+          7.0,
+          0.058823529411764705,
+          0.11764705882352941,
+          0.058823529411764705,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            -2.0,
+            -2.0,
+            -2.0
+          ],
+          "superficie": [
+            -0.07682166259363735,
+            -0.1418440562061526,
+            -0.10497269538011367
+          ],
+          "lexico": [
+            1.1195590030743658,
+            0.9455663142257869,
+            0.9917226231853278
+          ],
+          "sintaxe": [
+            -0.021852583612498706,
+            -2.3708025153994228e-05,
+            -0.004806953241060209
+          ],
+          "superficie_lexico": [
+            0.9128572966449132,
+            0.7180777778827447,
+            0.7636464405794474
+          ],
+          "superficie_sintaxe": [
+            0.031182601825345088,
+            -0.03224003670634326,
+            0.0025490788016306887
+          ],
+          "lexico_sintaxe": [
+            0.8772652458371465,
+            0.8091049913566547,
+            0.8453471595731491
+          ],
+          "completo": [
+            0.9656892774068907,
+            0.7072959103298185,
+            0.9560809070563534
+          ],
+          "tfidf": [
+            -0.19784193532398017,
+            -0.31664507763537925,
+            -0.0005678554702995891
+          ],
+          "hibrido": [
+            0.5480261381094216,
+            0.38868460688651035,
+            0.524033597390452
+          ]
+        }
+      }
+    ],
+    "tfidf_corrige_completo": [
+      {
+        "par_id": 0,
+        "documento": "1",
+        "original": "O que chamou a atenção das autoridades foi o aumento no número de ataques em relação aos outros anos.",
+        "simplificada": "O aumento no número de ataques em relação aos outros anos chamou a atenção das autoridades.",
+        "n_original": 19,
+        "n_simplificada": 16,
+        "atributos_original": [
+          19.0,
+          4.315789473684211,
+          0.2631578947368421,
+          0.9473684210526315,
+          6.216315789473685,
+          4.732,
+          0.0,
+          0.0,
+          5.1987499999999995,
+          4.688000000000001,
+          2.111111111111111,
+          9.0,
+          2.526315789473684,
+          5.0,
+          0.05263157894736842,
+          0.10526315789473684,
+          0.10526315789473684,
+          0.0
+        ],
+        "atributos_simplificada": [
+          16.0,
+          4.6875,
+          0.3125,
+          1.0,
+          6.03875,
+          4.720000000000001,
+          0.0,
+          0.0,
+          5.19875,
+          4.688000000000001,
+          2.2666666666666666,
+          10.0,
+          2.75,
+          5.0,
+          0.0,
+          0.0625,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            3.0,
+            3.0,
+            3.0
+          ],
+          "superficie": [
+            -0.6214893161733108,
+            -0.5541031557165984,
+            -0.4816360944928548
+          ],
+          "lexico": [
+            -0.2371183061869213,
+            -0.39555870179916847,
+            -0.3064304540659671
+          ],
+          "sintaxe": [
+            -0.7280114312738593,
+            -0.9112065148206487,
+            -0.7555538869492138
+          ],
+          "superficie_lexico": [
+            -0.20841033718831337,
+            -0.3152036617134543,
+            -0.22046658973894612
+          ],
+          "superficie_sintaxe": [
+            -1.093990627395089,
+            -1.265631170871313,
+            -1.2624365695280853
+          ],
+          "lexico_sintaxe": [
+            -0.9542278075080816,
+            -0.9414109737706965,
+            -1.086942075463741
+          ],
+          "completo": [
+            -0.6373592450379103,
+            -1.0288246366541494,
+            -0.8421023516081435
+          ],
+          "tfidf": [
+            0.587582141169494,
+            0.7432876796653728,
+            0.7312292516903152
+          ],
+          "hibrido": [
+            0.7827562062887146,
+            0.12429405284558792,
+            0.20019543255700725
+          ]
+        }
+      },
+      {
+        "par_id": 37,
+        "documento": "5",
+        "original": "Sabem que um movimento errado pode significar a morte -- diz o cientista político Murillo de Aragão.",
+        "simplificada": "Os partidos sabem que um movimento errado pode significar a morte -- diz o cientista político Murillo de Aragão.",
+        "n_original": 16,
+        "n_simplificada": 18,
+        "atributos_original": [
+          16.0,
+          5.0625,
+          0.3125,
+          1.0,
+          5.62375,
+          3.815,
+          0.0,
+          0.0,
+          5.13,
+          4.176,
+          2.4,
+          9.0,
+          2.75,
+          5.0,
+          0.1875,
+          0.3125,
+          0.0,
+          0.0
+        ],
+        "atributos_simplificada": [
+          18.0,
+          5.055555555555555,
+          0.3333333333333333,
+          1.0,
+          5.634444444444445,
+          3.8890000000000002,
+          0.0,
+          0.0,
+          5.074,
+          4.1979999999999995,
+          2.235294117647059,
+          9.0,
+          2.7222222222222223,
+          5.0,
+          0.16666666666666666,
+          0.2777777777777778,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            -2.0,
+            -2.0,
+            -2.0
+          ],
+          "superficie": [
+            -0.2401990887620193,
+            -0.22006963084145378,
+            -0.22215242451131967
+          ],
+          "lexico": [
+            0.11521512574475036,
+            0.04664355785528962,
+            0.03838320795849788
+          ],
+          "sintaxe": [
+            0.05294907075604484,
+            0.04681972673846085,
+            -0.004659756146046357
+          ],
+          "superficie_lexico": [
+            -0.2143723949964384,
+            -0.2585153196559415,
+            -0.3250887868145199
+          ],
+          "superficie_sintaxe": [
+            -0.1423466726967735,
+            -0.19665635663834538,
+            -0.27453951755879824
+          ],
+          "lexico_sintaxe": [
+            0.18108873857907032,
+            0.10932054493338211,
+            0.0014094551494403251
+          ],
+          "completo": [
+            -0.06490153111233621,
+            -0.16027669826454807,
+            -0.30734465256056054
+          ],
+          "tfidf": [
+            0.5861646058945977,
+            0.12128846297462721,
+            0.4711281420288795
+          ],
+          "hibrido": [
+            0.44523972417680924,
+            0.29721488220581177,
+            0.06048243228832788
+          ]
+        }
+      },
+      {
+        "par_id": 51,
+        "documento": "6",
+        "original": "Ontem, Antunes disse que a quantidade de contratos sob gerenciamento de um mesmo departamento, como o caso do DSA, pode ser revista.",
+        "simplificada": "Ontem, Antunes disse que a quantidade de contratos gerenciados por um mesmo departamento pode ser examinada.",
+        "n_original": 22,
+        "n_simplificada": 16,
+        "atributos_original": [
+          22.0,
+          4.863636363636363,
+          0.2727272727272727,
+          0.9545454545454546,
+          5.8572727272727265,
+          4.121,
+          0.045454545454545456,
+          0.0,
+          5.23,
+          4.209,
+          4.333333333333333,
+          18.0,
+          3.1363636363636362,
+          5.0,
+          0.09090909090909091,
+          0.18181818181818182,
+          0.0,
+          0.13636363636363635
+        ],
+        "atributos_simplificada": [
+          16.0,
+          5.6875,
+          0.375,
+          1.0,
+          5.58625,
+          3.195,
+          0.125,
+          0.0,
+          4.7522222222222235,
+          2.776,
+          3.466666666666667,
+          12.0,
+          3.125,
+          6.0,
+          0.1875,
+          0.3125,
+          0.0,
+          0.25
+        ],
+        "margens": {
+          "regra_comprimento": [
+            6.0,
+            6.0,
+            6.0
+          ],
+          "superficie": [
+            -0.6899148416615859,
+            -0.8122000973171379,
+            -1.0077993490124795
+          ],
+          "lexico": [
+            -3.4423444169078428,
+            -3.3101246499013692,
+            -3.432387843283427
+          ],
+          "sintaxe": [
+            0.46191257234638483,
+            0.4159623321137779,
+            0.29314389595041807
+          ],
+          "superficie_lexico": [
+            -3.1074591013854254,
+            -4.055650357614025,
+            -3.1932831354263436
+          ],
+          "superficie_sintaxe": [
+            -0.18080250170999373,
+            -0.37652873516042384,
+            -0.5128557254400691
+          ],
+          "lexico_sintaxe": [
+            -3.6975497837510782,
+            -3.2046366545177367,
+            -3.851873025410625
+          ],
+          "completo": [
+            -3.2830043464757592,
+            -3.2367061393520418,
+            -3.6520926187337643
+          ],
+          "tfidf": [
+            0.11350259985527605,
+            0.1559459693204549,
+            0.9629877799163651
+          ],
+          "hibrido": [
+            -2.918223410433777,
+            -3.562554869829486,
+            -3.4752812462417704
+          ]
+        }
+      },
+      {
+        "par_id": 74,
+        "documento": "10",
+        "original": "Durante as tardes, alcançarão entre 22º C e 24º C.",
+        "simplificada": "As temperaturas chegarão até 22 C e 24 C durantes as tardes.",
+        "n_original": 10,
+        "n_simplificada": 10,
+        "atributos_original": [
+          10.0,
+          3.5,
+          0.2,
+          0.8,
+          5.174000000000001,
+          3.44,
+          0.1,
+          0.0,
+          3.7699999999999996,
+          2.6,
+          2.0,
+          5.0,
+          1.3,
+          2.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0
+        ],
+        "atributos_simplificada": [
+          10.0,
+          4.4,
+          0.3,
+          0.8,
+          5.159000000000001,
+          3.207,
+          0.1,
+          0.0,
+          3.8199999999999994,
+          2.9419999999999997,
+          2.8181818181818183,
+          9.0,
+          2.3333333333333335,
+          4.0,
+          0.0,
+          0.08333333333333333,
+          0.0,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "superficie": [
+            -1.7916753710583089,
+            -1.7086130435028986,
+            -1.493246264139636
+          ],
+          "lexico": [
+            0.4181068126923624,
+            0.1937739614080859,
+            0.2313921590343687
+          ],
+          "sintaxe": [
+            -0.43737458727480155,
+            -0.39109585704521366,
+            -0.40181505208962764
+          ],
+          "superficie_lexico": [
+            -0.24009149333571245,
+            -0.2405817315496418,
+            -0.13675941289149662
+          ],
+          "superficie_sintaxe": [
+            -2.766833279521094,
+            -2.493994107965741,
+            -2.307571993550812
+          ],
+          "lexico_sintaxe": [
+            -1.3596114750671413,
+            -0.8499698611496058,
+            -0.8262235738624555
+          ],
+          "completo": [
+            -1.3889562907614685,
+            -1.0415110326407513,
+            -0.9753258125526185
+          ],
+          "tfidf": [
+            1.072231118812429,
+            1.2197134695794731,
+            0.9838032331917755
+          ],
+          "hibrido": [
+            -0.05063367722675811,
+            -0.18594435697362446,
+            -0.1935298700575979
+          ]
+        }
+      },
+      {
+        "par_id": 80,
+        "documento": "12",
+        "original": "Relator de um dos processos, o ministro Celso de Mello deixou duas brechas que dão aos parlamentares que mudaram de legenda a possibilidade de continuar nos cargos mesmo com a mudança.",
+        "simplificada": "O ministro Celso de Mello deixou duas possibilidades para os deputados que mudaram de partido continuarem seus mandatos.",
+        "n_original": 31,
+        "n_simplificada": 18,
+        "atributos_original": [
+          31.0,
+          4.903225806451613,
+          0.3225806451612903,
+          0.8387096774193549,
+          5.809354838709678,
+          4.19,
+          0.0,
+          0.0,
+          4.6450000000000005,
+          3.939,
+          2.033333333333333,
+          10.0,
+          4.32258064516129,
+          9.0,
+          0.0967741935483871,
+          0.12903225806451613,
+          0.06451612903225806,
+          0.0
+        ],
+        "atributos_simplificada": [
+          18.0,
+          5.666666666666667,
+          0.3888888888888889,
+          0.9444444444444444,
+          5.590555555555556,
+          4.062,
+          0.0,
+          0.0,
+          4.53625,
+          3.75,
+          2.176470588235294,
+          10.0,
+          2.5,
+          5.0,
+          0.1111111111111111,
+          0.16666666666666666,
+          0.05555555555555555,
+          0.0
+        ],
+        "margens": {
+          "regra_comprimento": [
+            13.0,
+            13.0,
+            13.0
+          ],
+          "superficie": [
+            -0.25212322894743333,
+            -0.23692159094246956,
+            -0.15903380344219742
+          ],
+          "lexico": [
+            -0.6932328972784871,
+            -0.7104349030610577,
+            -1.108863853862371
+          ],
+          "sintaxe": [
+            -0.37319827235292313,
+            -0.46069562633354394,
+            -0.4070174981748419
+          ],
+          "superficie_lexico": [
+            0.37738391706871205,
+            0.1379868573367251,
+            0.4575075105118273
+          ],
+          "superficie_sintaxe": [
+            -0.8382867229464501,
+            -0.9169085219338738,
+            -0.789366625276709
+          ],
+          "lexico_sintaxe": [
+            -0.3883721162648377,
+            -0.49952504001125003,
+            -0.7460740051564585
+          ],
+          "completo": [
+            -0.17054662473052676,
+            -0.28473684491266926,
+            -0.04162461084089876
+          ],
+          "tfidf": [
+            0.4294312286864672,
+            0.45414159567238876,
+            0.36848372080205893
+          ],
+          "hibrido": [
+            2.0812042559155626,
+            2.6744417636007043,
+            1.8895219369475094
+          ]
+        }
+      }
+    ]
+  },
+  "segundos_execucao": 16.64
+}
