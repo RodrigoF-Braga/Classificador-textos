@@ -30,10 +30,10 @@ O [seminário](../README.md) já comparou representações e analisou erros. O h
 | 1. Protocolo | Pergunta, comparações e critérios acima | Registrado |
 | 2. Piloto | [Contagem, conferência e fichas](PILOTO.md) | Fichas prontas; revisão pela equipe pendente |
 | 3. Protótipo | [Aplicação local, execução e triagem](PROTOTIPO.md) | Implementado e verificado |
-| 4. Avaliação | Tabelas com incerteza, cobertura, revisão humana e exemplos | Próxima; análise automática já pode começar |
+| 4. Avaliação | Tabelas com incerteza, cobertura, revisão humana e exemplos | [Avaliação automática concluída](AVALIACAO.md); fichas pendentes |
 | 5. Entrega | Relatório SBC, slides, demonstração e página inicial para a professora | Pendente |
 
-**Para retomar:** começar pela avaliação automática. Usar `estudo/predicoes_oof.csv` na comparação por comprimento e gerar `triagem_oof.csv` e `limiares.json` conforme [PROTOTIPO.md](PROTOTIPO.md). Comparar cobertura, acurácia entre as decisões e erros mantidos para os alvos de 10% e 20%, sem escolher limiares pelo teste. A concordância e os exemplos anotados entram quando as fichas estiverem preenchidas.
+**Para retomar:** preparar o relatório SBC e os slides a partir de [AVALIACAO.md](AVALIACAO.md). Quando os revisores devolverem as fichas, alinhar os lados A/B antes de calcular a concordância. Até lá, manter os resultados humanos como pendentes.
 
 **Calendário:** apresentação em 7 de dezembro de 2026 (até 15 minutos, com participação dos três); entrega em 13 de dezembro (relatório em PDF com pelo menos cinco páginas de texto e uma de referências, código, documentação e slides). Na organização final do GitHub, verificar a execução a partir do README e o acesso da professora.
 
