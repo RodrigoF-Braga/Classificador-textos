@@ -1,0 +1,112 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\usepackage{graphicx,url,booktabs}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+\title{Quando a simplificação deixa a frase mais longa?\\Identificação da versão original e triagem em português}
+\author{Eduardo Henrique Botelho Lourenço, Prince Nyarko, Rodrigo}
+\address{Universidade Federal do Pará (UFPA)\\Trabalho prático de Processamento de Linguagem Natural}
+\begin{document}
+\renewcommand{\refname}{Referências}
+\maketitle
+\begin{abstract}
+We compare classifiers that identify the original sentence in pairs of original and simplified Brazilian Portuguese sentences. On 1,032 pairs in which the simplification preserved or increased word count, a hybrid of TF--IDF and 18 linguistic features achieved 81.52\% pairwise accuracy, versus 66.83\% for a surface model. A policy targeting 20\% review routed 930 of 4,536 predictions to review and achieved 89.63\% accuracy on retained predictions.
+\end{abstract}
+\begin{resumo}
+Comparamos classificadores que identificam a versão original em pares de frases em português brasileiro. Nos 1.032 pares em que a simplificação manteve ou aumentou o número de palavras, o híbrido de TF--IDF e 18 atributos linguísticos obteve 81,52\% de acurácia, ante 66,83\% do modelo superficial. A política com alvo de 20\% de revisão encaminhou 930 de 4.536 previsões e obteve 89,63\% de acurácia nas previsões mantidas.
+\end{resumo}
+\section{Introdução}
+Uma edição para facilitar a leitura pode trocar um termo difícil por uma explicação mais longa. A expressão “medida preventiva”, por exemplo, pode dar lugar a uma descrição do que a medida pretende evitar. Uma regra baseada no comprimento tenderia a classificar a explicação como original, mesmo quando ela foi escrita para tornar mais explícita a informação.
+O estudo tem duas perguntas. Quando a simplificação mantém ou aumenta o número de palavras, o híbrido identifica a original melhor que um modelo que usa apenas atributos de superfície? Se o híbrido encaminhar pares com escores próximos de zero, que proporção das previsões precisa de revisão e quantos erros permanecem na fila automática?
+
+Um uso possível é a conferência de pares em acervos de simplificação. A tarefa é identificar a versão original em um par cuja direção editorial é conhecida no corpus. Ela não consiste em reescrever o texto, atribuir um nível escolar à frase ou medir se um leitor compreendeu a informação.
+\clearpage
+\section{Fundamentação e dados}
+O PorSimplesSent foi construído a partir de um corpus paralelo de simplificação em português. Leal et al.~\cite{leal} descrevem diferentes recortes e avaliam métodos que ordenam pares a partir de atributos linguísticos e psicolinguísticos. Usamos o recorte de simplificação natural sem divisão de sentenças. Os resultados publicados pelos autores dependem do recorte e do protocolo de avaliação. Neste trabalho, a referência para o ganho é a comparação entre nossos modelos sobre os mesmos pares e divisões.
+
+A avaliação automática da dificuldade de leitura pode recorrer a evidências lexicais e sintáticas, mas depende de como o corpus representa dificuldade e de qual é o público-alvo \cite{vajjala}. Nosso rótulo é editorial: indica a versão publicada como original. É possível que leitores discordem sobre qual frase parece mais simples. Essa distinção afeta a interpretação de acertos e erros.
+
+Na classificação seletiva, o modelo pode limitar as decisões automáticas aos exemplos em que sua evidência é mais forte. El-Yaniv e Wiener~\cite{el} discutem a relação entre a fração coberta pelo classificador e o erro nas previsões aceitas. Aplicamos essa ideia à identificação pareada: usamos a magnitude do escore para ordenar os casos para revisão, sem estimar uma probabilidade de acerto.
+
+\subsection{Recorte e unidade de análise}
+Do arquivo fixado no repositório, selecionamos pares de original e simplificação natural marcados como alterados e sem divisão de frase. Removemos pares idênticos após normalização, entradas sem palavras e pares repetidos dentro de uma produção. Restaram 1.512 pares de 154 documentos. O script confere o SHA-256 do arquivo.
+
+A contagem usa o tokenizador do seminário. Ele conta sequências alfabéticas, preserva hífens e apóstrofos internos e desconsidera números e pontuação isolada. A versão simplificada pode ser mais curta, ter o mesmo número de palavras ou ser mais longa que a original. Por construção, um documento pode contribuir para grupos de comprimento diferentes. Houve 480 pares mais curtos, 497 com o mesmo tamanho e 535 mais longos. O recorte principal reúne os dois últimos grupos: 1.032 pares de 151 documentos.
+
+Produções que compartilham uma frase normalizada são colocadas no mesmo grupo para a validação. Assim, a repetição de uma frase em registros de documentos diferentes não permite que ela apareça simultaneamente no treino e no teste. As duas orientações de um par também permanecem na mesma divisão.
+\clearpage
+\section{Solução proposta}
+A regra de referência identifica a frase com mais palavras como original. O modelo superficial acrescenta três medidas à contagem: média de letras por palavra, proporção de palavras longas e razão entre formas distintas e ocorrências. O híbrido combina essas quatro medidas, seis atributos lexicais do \texttt{wordfreq}, oito atributos sintáticos do spaCy e TF--IDF de unigramas e bigramas. Entre os atributos lexicais estão a frequência média e a fração de palavras sem cobertura na base. Entre os sintáticos estão a distância entre dependentes e núcleos e a profundidade da árvore de dependências.
+
+O classificador usa $\mathbf{x}_A-\mathbf{x}_B$ como entrada de uma regressão logística regularizada sem intercepto. Durante o treino, cada par aparece nas duas ordens com rótulos opostos. O escore é $s=\mathbf{w}^{\mathsf{T}}(\mathbf{x}_A-\mathbf{x}_B)$. Trocar A e B inverte o sinal. Um escore positivo favorece A como original; um negativo favorece B. Na triagem, o par segue para revisão se $|s|$ não supera o limiar. O aplicativo encaminha também frases iguais após a normalização.
+
+\subsection{Validação por documento}
+Usamos cinco partes externas agrupadas por documento, repetidas com três sementes. Em cada divisão, quatro partes compõem o treino externo e uma fica reservada para teste. Dividimos o treino externo em três partes internas para escolher $C$ entre 0,01; 0,1; 1 e 10. O vocabulário, o IDF e as escalas das medidas numéricas são ajustados no treino correspondente. Os recursos fixos de processamento linguístico não aprendem estatísticas sobre o corpus durante essa fase.
+
+Para cada divisão externa, calculamos os percentis 10 e 20 das magnitudes dos escores de validação interna, usando o $C$ selecionado. Depois de fixar os limiares, aplicamos cada um aos documentos de teste. O percentil define um alvo de encaminhamento no ajuste; a proporção efetiva no teste pode ser maior ou menor.
+
+\subsection{Protótipo e reprodução}
+O formulário recebe duas frases e mostra uma indicação da provável original ou um pedido de revisão, acompanhado do escore. O processamento é local em CPU e usa Python, scikit-learn, NumPy, SciPy, spaCy e wordfreq. O modelo de demonstração usa todo o corpus e não oferece uma estimativa independente de acurácia. O \href{https://github.com/PLN-ppgcc-2026-4/complexidade-textual-pt/tree/pratico/complexidade-sentencial/trabalho-pratico}{repositório do trabalho} contém dependências fixadas, comandos de reprodução e testes de inversão, empate, entrada inválida e submissão pelo formulário.
+\clearpage
+\section{Resultados}
+\subsection{Acurácia por comprimento}
+Cada acerto vale um ponto, cada erro vale zero e cada empate vale meio ponto. Calculamos a média das três previsões para cada par. A diferença é calculada sobre os mesmos pares. O intervalo de confiança de 95\% resulta dos percentis de 2.000 reamostragens pareadas de grupos de documentos. Ele descreve a incerteza condicional às previsões, sem retreino.
+\begin{table}[h!]
+\centering\small
+\caption{Acurácia por comprimento da versão simplificada.}
+\begin{tabular}{lrrrr}
+\toprule
+Versão simplificada & Pares & Regra & Superficial & Híbrido\\
+\midrule
+Mais curta & 480 & 100,00\% & 68,33\% & 84,17\%\\
+Mesmo tamanho & 497 & 50,00\% & 62,91\% & 77,73\%\\
+Mais longa & 535 & 0,00\% & 70,47\% & 85,05\%\\
+Igual ou mais longa & 1.032 & 24,08\% & 66,83\% & 81,52\%\\
+Todos & 1.512 & 48,18\% & 67,31\% & 82,36\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No recorte principal, a diferença foi de 14,70 pontos percentuais (IC 95\%: 11,50 a 17,95). Quando a simplificação ficou mais longa, a regra errou por definição, mas o híbrido obteve 85,05\%. O modelo consegue identificar a original em muitos pares nos quais o comprimento aponta na direção contrária. Como o híbrido acrescenta vários blocos de atributos de uma vez, a comparação não isola a contribuição de um atributo.
+
+\subsection{Cobertura e acurácia sob triagem}
+A cobertura é a fração de previsões mantidas na fila automática. As contagens correspondem a 4.536 previsões (1.512 pares em três repetições). Na condição sem filtro, houve 54 empates, pontuados com meio acerto. Eles não fazem parte dos 773 erros.
+\begin{table}[h!]
+\centering\small
+\caption{Resultados da triagem com o híbrido.}
+\begin{tabular}{lrrrr}
+\toprule
+Alvo de revisão & Encaminhadas & Cobertura & Acurácia & Erros mantidos\\
+\midrule
+Sem triagem & 0 & 100,00\% & 82,36\% & 773\\
+10\% & 450 & 90,08\% & 86,44\% & 554\\
+20\% & 930 & 79,50\% & 89,63\% & 374\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O alvo de 20\% encaminhou 399 erros, 54 empates e 477 previsões corretas. A maior acurácia entre as previsões mantidas veio acompanhada de mais trabalho de revisão. O experimento não mediu se uma pessoa conseguiria corrigir os casos encaminhados.
+\clearpage
+\section{Discussão e limitações}
+Se houver pouco tempo para revisão, o alvo de 10\% preserva cobertura de 90,08\%, mas mantém 554 erros. Com o alvo de 20\%, a cobertura cai para 79,50\% e permanecem 374 erros. Os alvos ilustram o efeito de alterar o volume de trabalho da equipe que revisa os pares. A escolha depende do custo de revisar uma previsão e do impacto de aceitar uma atribuição incorreta.
+
+No exemplo discutido no seminário, “outra medida preventiva” foi reescrito como “outra medida para evitar os males causados pelo sol”. A frase passou de 12 para 18 palavras e a versão simplificada tornou explícito o sentido de “preventiva”. O híbrido errou nas três repetições. Esse caso ilustra um tipo de alteração que vale investigar; ele não demonstra que o aumento de comprimento causou o erro.
+
+A análise é retrospectiva: o corpus e parte dos resultados do seminário já eram conhecidos quando o plano foi definido. A avaliação por documento limita a sobreposição entre treino e teste, mas não substitui uma avaliação em outro corpus. O rótulo editorial pode refletir padrões dos autores da simplificação. A aplicação não foi validada em pares de frases que não sejam versões do mesmo conteúdo.
+
+A revisão humana prevista usa 30 pares de documentos distintos, dez de cada grupo. Dois integrantes julgarão qual versão parece mais simples sem ver os rótulos nem as respostas do colega. Para calcular a concordância, será necessário alinhar as frases que trocaram de lado entre as fichas. Na versão atual, as fichas ainda não foram preenchidas; nenhuma métrica humana é apresentada.
+
+\section{Conclusão}
+O híbrido superou o superficial mesmo quando a simplificação manteve ou aumentou a contagem de palavras. A triagem retirou parte dos erros da fila automática, mas encaminhou previsões que já estavam corretas e reduziu a cobertura. O trabalho fornece um protótipo local e um protocolo de avaliação reproduzível. Um passo seguinte é verificar se o ganho se mantém em dados de outra origem e se revisores conseguem resolver os casos encaminhados.
+
+\section{Uso de ferramentas de IA}
+O ChatGPT foi utilizado como apoio na busca de artigos científicos, na organização das referências bibliográficas e na redação e revisão do texto. Também auxiliou na formulação do protocolo, na implementação e nos testes do piloto e do protótipo, no cálculo das métricas, na análise dos resultados e na preparação da apresentação. A ferramenta não participa da classificação. Os \href{https://github.com/PLN-ppgcc-2026-4/complexidade-textual-pt/blob/pratico/complexidade-sentencial/trabalho-pratico/entrega/PROMPTS.md}{prompts relevantes estão no repositório}.
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{leal} Leal, S. E., Duran, M. S. e Aluísio, S. M. (2018). A nontrivial sentence corpus for the task of sentence readability assessment in Portuguese. Em \textit{Proceedings of the 27th International Conference on Computational Linguistics}, p. 401--413. \url{https://aclanthology.org/C18-1034/}.
+\bibitem{vajjala} Vajjala, S. (2022). Trends, limitations and open challenges in automatic readability assessment research. Em \textit{Proceedings of the Thirteenth Language Resources and Evaluation Conference}, p. 5366--5377. \url{https://aclanthology.org/2022.lrec-1.574/}.
+\bibitem{el} El-Yaniv, R. e Wiener, Y. (2010). On the foundations of noise-free selective classification. \textit{Journal of Machine Learning Research}, 11(53):1605--1641. \url{https://jmlr.csail.mit.edu/papers/v11/el-yaniv10a.html}.
+\end{thebibliography}
+\end{document}

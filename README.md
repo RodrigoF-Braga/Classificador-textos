@@ -1,5 +1,9 @@
 # Complexidade sentencial em português
 
+## Trabalho prático de PLN 2026.2
+
+[Protocolo, resultados, protótipo e material de apresentação](trabalho-pratico/README.md).
+
 ## Estudo aprofundado para o seminário de PLN
 
 **Pergunta:** informações lexicais e sintáticas ajudam a reconhecer simplificações além do tamanho das frases?
