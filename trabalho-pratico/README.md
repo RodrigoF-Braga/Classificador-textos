@@ -1,6 +1,6 @@
 # Quando a simplificação deixa a frase mais longa?
 
-**Trabalho prático de PLN | Eduardo, Prince e Rodrigo | Etapa 1: protocolo**
+**Trabalho prático de PLN | Eduardo, Prince e Rodrigo**
 
 O protótipo receberá duas versões em português da mesma frase e indicará qual o modelo considera original, ou se prefere não decidir. Um uso possível é revisar pares de um acervo de simplificações. O rótulo de referência vem do processo editorial. Acertá-lo não demonstra que um leitor compreendeu melhor a outra versão.
 
@@ -29,11 +29,11 @@ O [seminário](../README.md) já comparou representações e analisou erros. O h
 |---|---|---|
 | 1. Protocolo | Pergunta, comparações e critérios acima | Registrado |
 | 2. Piloto | [Contagem, conferência e fichas](PILOTO.md) | Fichas prontas; revisão pela equipe pendente |
-| 3. Protótipo | Execução local, triagem, testes e instruções | Próxima; pode avançar em paralelo à revisão |
-| 4. Avaliação | Tabelas com incerteza, cobertura, revisão humana e exemplos | Pendente |
+| 3. Protótipo | [Aplicação local, execução e triagem](PROTOTIPO.md) | Implementado e verificado |
+| 4. Avaliação | Tabelas com incerteza, cobertura, revisão humana e exemplos | Próxima; análise automática já pode começar |
 | 5. Entrega | Relatório SBC, slides, demonstração e página inicial para a professora | Pendente |
 
-**Para retomar:** começar pela Etapa 3 e manter a revisão humana em paralelo. Para a triagem, gerar escores internos só com os documentos do treino externo. As margens do CSV do seminário são do teste externo e não servem para escolher seus limiares. Consultar [PILOTO.md](PILOTO.md) para as fichas e a auditoria do corpus.
+**Para retomar:** começar pela avaliação automática. Usar `estudo/predicoes_oof.csv` na comparação por comprimento e gerar `triagem_oof.csv` e `limiares.json` conforme [PROTOTIPO.md](PROTOTIPO.md). Comparar cobertura, acurácia entre as decisões e erros mantidos para os alvos de 10% e 20%, sem escolher limiares pelo teste. A concordância e os exemplos anotados entram quando as fichas estiverem preenchidas.
 
 **Calendário:** apresentação em 7 de dezembro de 2026 (até 15 minutos, com participação dos três); entrega em 13 de dezembro (relatório em PDF com pelo menos cinco páginas de texto e uma de referências, código, documentação e slides). Na organização final do GitHub, verificar a execução a partir do README e o acesso da professora.
 
