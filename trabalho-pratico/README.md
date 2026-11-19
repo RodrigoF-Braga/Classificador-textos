@@ -28,12 +28,12 @@ O [seminário](../README.md) já comparou representações e analisou erros. O h
 | Etapa | Entrega | Estado |
 |---|---|---|
 | 1. Protocolo | Pergunta, comparações e critérios acima | Registrado |
-| 2. Piloto | Conferência dos dados, contagens e fichas cegas para os dois revisores | Próxima |
-| 3. Protótipo | Execução local, triagem, testes e instruções | Pendente |
+| 2. Piloto | [Contagem, conferência e fichas](PILOTO.md) | Fichas prontas; revisão pela equipe pendente |
+| 3. Protótipo | Execução local, triagem, testes e instruções | Próxima; pode avançar em paralelo à revisão |
 | 4. Avaliação | Tabelas com incerteza, cobertura, revisão humana e exemplos | Pendente |
 | 5. Entrega | Relatório SBC, slides, demonstração e página inicial para a professora | Pendente |
 
-**Para retomar:** começar pela Etapa 2. Consultar `estudo/predicoes_oof.csv`, `estudo_complexidade.py` e o corpus indicado no README da raiz. Antes da anotação, conferir a quantidade de documentos por grupo e guardar o gabarito separado das fichas. Atualizar este quadro ao final de cada etapa.
+**Para retomar:** começar pela Etapa 3 e manter a revisão humana em paralelo. Para a triagem, gerar escores internos só com os documentos do treino externo. As margens do CSV do seminário são do teste externo e não servem para escolher seus limiares. Consultar [PILOTO.md](PILOTO.md) para as fichas e a auditoria do corpus.
 
 **Calendário:** apresentação em 7 de dezembro de 2026 (até 15 minutos, com participação dos três); entrega em 13 de dezembro (relatório em PDF com pelo menos cinco páginas de texto e uma de referências, código, documentação e slides). Na organização final do GitHub, verificar a execução a partir do README e o acesso da professora.
 
