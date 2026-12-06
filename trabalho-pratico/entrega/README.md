@@ -1,7 +1,7 @@
 # Material para revisão da equipe
 
 - [Relatório em PDF](relatorio.pdf), com cinco páginas de texto e uma de referências.
-- [Slides em PDF](slides.pdf) e [roteiro para Eduardo, Prince e Rodrigo](ROTEIRO.md).
+- [Slides em PDF](slides.pdf) e roteiro de falas para Eduardo, Prince e Rodrigo: [PDF para ensaio](Roteiro_Falas_Trabalho_Pratico.pdf) e [texto editável](ROTEIRO.md).
 - [Registro de uso de IA e prompts](PROMPTS.md).
 - [Guia do protótipo](../PROTOTIPO.md), [avaliação automática](../AVALIACAO.md) e [análise das fichas](../REVISAO_HUMANA.md).
 
