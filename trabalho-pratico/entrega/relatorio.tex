@@ -96,13 +96,16 @@ No exemplo discutido no seminário, “outra medida preventiva” foi reescrito 
 
 A análise é retrospectiva: o corpus e parte dos resultados do seminário já eram conhecidos quando o plano foi definido. A avaliação por documento limita a sobreposição entre treino e teste, mas não substitui uma avaliação em outro corpus. O rótulo editorial pode refletir padrões dos autores da simplificação. A aplicação não foi validada em pares de frases que não sejam versões do mesmo conteúdo.
 
-A revisão humana prevista usa 30 pares de documentos distintos, dez de cada grupo. Dois integrantes julgarão qual versão parece mais simples sem ver os rótulos nem as respostas do colega. Para calcular a concordância, será necessário alinhar as frases que trocaram de lado entre as fichas. Na versão atual, as fichas ainda não foram preenchidas; nenhuma métrica humana é apresentada.
+\subsection{Julgamento de facilidade de leitura}
+Dois integrantes avaliaram os mesmos 30 pares de documentos distintos, dez por grupo de comprimento. Alinhamos as frases pelo código do par, pois A e B trocaram de lado em 14 pares. Houve concordância em 13/30 (43,3\%): dez escolhas da simplificação e três da original. Em 11 pares, os integrantes escolheram frases opostas. Em seis, um indicou empate e o outro escolheu uma versão. Os seis registros “nenhuma” foram tratados como empate porque as justificativas indicavam dificuldade semelhante.
+
+No par P11, um integrante preferiu a reescrita com “choque de temperatura” e o outro preferiu a original com “choque térmico”. Esse julgamento descreve a percepção dos dois integrantes na amostra. A concordância observada não permite concluir que o modelo mede facilidade de leitura.
 
 \section{Conclusão}
 O híbrido superou o superficial mesmo quando a simplificação manteve ou aumentou a contagem de palavras. A triagem retirou parte dos erros da fila automática, mas encaminhou previsões que já estavam corretas e reduziu a cobertura. O trabalho fornece um protótipo local e um protocolo de avaliação reproduzível. Um passo seguinte é verificar se o ganho se mantém em dados de outra origem e se revisores conseguem resolver os casos encaminhados.
 
 \section{Uso de ferramentas de IA}
-O ChatGPT foi utilizado como apoio na busca de artigos científicos, na organização das referências bibliográficas e na redação e revisão do texto. Também auxiliou na formulação do protocolo, na implementação e nos testes do piloto e do protótipo, no cálculo das métricas, na análise dos resultados e na preparação da apresentação. A ferramenta não participa da classificação. Os \href{https://github.com/PLN-ppgcc-2026-4/complexidade-textual-pt/blob/pratico/complexidade-sentencial/trabalho-pratico/entrega/PROMPTS.md}{prompts relevantes estão no repositório}.
+O ChatGPT foi utilizado como apoio na busca de artigos científicos, na organização das referências bibliográficas e na redação e revisão do texto. Também auxiliou na formulação do protocolo, na implementação e nos testes do piloto e do protótipo, no cálculo das métricas, na análise dos resultados, na consolidação das fichas e na preparação da apresentação. A ferramenta não participa da classificação. Os \href{https://github.com/PLN-ppgcc-2026-4/complexidade-textual-pt/blob/pratico/complexidade-sentencial/trabalho-pratico/entrega/PROMPTS.md}{prompts relevantes estão no repositório}.
 \clearpage
 \begin{thebibliography}{9}
 \bibitem{leal} Leal, S. E., Duran, M. S. e Aluísio, S. M. (2018). A nontrivial sentence corpus for the task of sentence readability assessment in Portuguese. Em \textit{Proceedings of the 27th International Conference on Computational Linguistics}, p. 401--413. \url{https://aclanthology.org/C18-1034/}.

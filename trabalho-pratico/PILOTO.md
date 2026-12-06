@@ -30,4 +30,4 @@ python trabalho-pratico/piloto.py --saida /tmp/pln-piloto
 
 Para uma execução sem baixar novamente o corpus, acrescente `--dataset /caminho/pss3_align_no_splits_ori_nat.tsv`. O script gera duas fichas, um resumo no terminal e a chave `gabarito.csv`. Guarde a chave fora do GitHub e não a distribua aos revisores. Fonte das frases: [PorSimplesSent, Leal, Duran e Aluísio (2018)](https://aclanthology.org/C18-1034/).
 
-**Uso de ferramentas de IA nesta etapa:** o ChatGPT auxiliou na implementação e na verificação do script do piloto, na geração das fichas e na redação das instruções. Os julgamentos de simplicidade serão feitos pelos integrantes.
+**Uso de ferramentas de IA nesta etapa:** o ChatGPT auxiliou na implementação e na verificação do script do piloto, na geração das fichas e na redação das instruções. Os julgamentos de simplicidade foram feitos por dois integrantes. Os resultados da comparação estão em [REVISAO_HUMANA.md](REVISAO_HUMANA.md).

@@ -28,12 +28,12 @@ O [seminário](../README.md) já comparou representações e analisou erros. O h
 | Etapa | Entrega | Estado |
 |---|---|---|
 | 1. Protocolo | Pergunta, comparações e critérios acima | Registrado |
-| 2. Piloto | [Contagem, conferência e fichas](PILOTO.md) | Fichas prontas; revisão pela equipe pendente |
+| 2. Piloto | [Contagem, conferência e fichas](PILOTO.md) | Duas fichas preenchidas e conferidas |
 | 3. Protótipo | [Aplicação local, execução e triagem](PROTOTIPO.md) | Implementado e verificado |
-| 4. Avaliação | Tabelas com incerteza, cobertura, revisão humana e exemplos | [Avaliação automática concluída](AVALIACAO.md); fichas pendentes |
+| 4. Avaliação | Tabelas com incerteza, cobertura, revisão humana e exemplos | [Avaliação automática](AVALIACAO.md) e [revisão humana](REVISAO_HUMANA.md) concluídas |
 | 5. Entrega | [Relatório SBC, slides e roteiro](entrega/README.md) | Versão para revisão da equipe |
 
-**Para retomar:** revisar o [material de entrega](entrega/README.md), ensaiar a demonstração e conferir o acesso da professora. Quando os revisores devolverem as fichas, alinhar os lados A/B antes de calcular a concordância.
+**Para retomar:** revisar o [material de entrega](entrega/README.md), ensaiar a demonstração e conferir o acesso da professora. A revisão humana está incorporada ao relatório e ao slide 9.
 
 **Calendário:** apresentação em 7 de dezembro de 2026 (até 15 minutos, com participação dos três); entrega em 13 de dezembro (relatório em PDF com pelo menos cinco páginas de texto e uma de referências, código, documentação e slides). Na organização final do GitHub, verificar a execução a partir do README e o acesso da professora.
 

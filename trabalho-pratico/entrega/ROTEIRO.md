@@ -6,7 +6,7 @@ Planejem **14min20s de fala e demonstração**, com 40s de margem. Deixem a apli
 |---|---|---|
 | 0:00–3:10 | Prince | 1–3: problema, exemplo e corpus |
 | 3:10–9:50 | Eduardo | 4–7: modelo, protocolo e resultados |
-| 9:50–14:20 | Rodrigo | 8–10: demonstração, conclusão e referências |
+| 9:50–14:20 | Rodrigo | 8–11: demonstração, fichas e conclusão |
 
 ## Prince — 3min10s
 “Nosso trabalho recebe duas versões de uma frase e tenta identificar qual é a original. Uma pista imediata seria o comprimento. Só que, para simplificar, às vezes precisamos explicar um termo. ‘Medida preventiva’ pode dar lugar a uma descrição do que se quer evitar. Nesse exemplo, a versão simplificada fica maior. Então perguntamos se o modelo consegue reconhecer a original mesmo nesses casos.”
@@ -26,6 +26,8 @@ Planejem **14min20s de fala e demonstração**, com 40s de margem. Deixem a apli
 Cole como A: “O uso de protetor solar é outra medida preventiva.” Como B: “Usar protetor solar é outra medida para evitar problemas causados pelo sol.”
 
 “Este é um exemplo preparado para a demonstração. A ferramenta indica A. Se trocarmos a ordem, a mesma frase passa a ser B e o escore muda de sinal. Se o par ficar perto do limite, a ferramenta recomenda revisão. Para mostrar isso de forma simples, podemos inserir a mesma frase nos dois campos.”
+
+Depois da demonstração (slide 9, cerca de 40s): “Lemos 30 pares de forma independente. Como A e B trocavam de posição, comparamos a frase que cada um escolheu. Concordamos em 13 pares. Em 11 escolhemos frases opostas e, em seis, um de nós indicou empate. Por exemplo, um preferiu a versão com ‘choque térmico’ e o outro a reescrita com ‘choque de temperatura’. Isso mostra que a percepção de simplicidade pode variar, mesmo dentro da equipe.”
 
 “Em resumo, o híbrido reconheceu a original mesmo quando o comprimento apontava na direção errada. A triagem reduziu os erros que passaram automaticamente, mas gerou uma fila de revisão. Nosso experimento mede concordância com o rótulo do corpus. Ele não mede quanto uma pessoa entendeu da frase.”
 
