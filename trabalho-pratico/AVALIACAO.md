@@ -26,7 +26,7 @@ Com o alvo de 20%, os 930 encaminhamentos incluem 399 erros, 54 empates e 477 pr
 
 ## Alcance e reprodução
 
-Os resultados dizem respeito ao rótulo editorial do PorSimplesSent. A análise é retrospectiva e não mede compreensão de leitores nem desempenho em outro corpus. A concordância entre os revisores da equipe ainda não foi medida.
+Os resultados dizem respeito ao rótulo editorial do PorSimplesSent. A análise é retrospectiva e não mede compreensão de leitores nem desempenho em outro corpus. Na [revisão humana](REVISAO_HUMANA.md), os dois integrantes concordaram em 13 dos 30 pares (43,3%). As fichas avaliaram a facilidade de leitura percebida pelos integrantes.
 
 Na raiz, use o ambiente e o comando de geração descritos em [PROTOTIPO.md](PROTOTIPO.md). Em seguida:
 

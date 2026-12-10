@@ -3,19 +3,28 @@
 \usepackage{fontspec}
 \setmainfont{Liberation Serif}
 \usepackage{graphicx,url,booktabs}
+% Use os padrões de hifenização em português carregados pelo XeLaTeX.
+\makeatletter
+\newcommand{\idiomadoRelatorio}{%
+  \@ifundefined{l@portuguese}{\language=\l@nohyphenation}{\language=\l@portuguese}%
+  \lefthyphenmin=2 \righthyphenmin=3\relax}
+\makeatother
 \usepackage[hidelinks]{hyperref}
 \sloppy
 \title{Quando a simplificação deixa a frase mais longa?\\Identificação da versão original e triagem em português}
-\author{Eduardo Henrique Botelho Lourenço, Prince Nyarko, Rodrigo}
+\author{Eduardo Henrique Botelho Lourenço, Prince Nyarko, Rodrigo Braga}
 \address{Universidade Federal do Pará (UFPA)\\Trabalho prático de Processamento de Linguagem Natural}
 \begin{document}
+\idiomadoRelatorio
+\renewcommand{\tablename}{Tabela}
 \renewcommand{\refname}{Referências}
 \maketitle
 \begin{abstract}
-We compare classifiers that identify the original sentence in pairs of original and simplified Brazilian Portuguese sentences. On 1,032 pairs in which the simplification preserved or increased word count, a hybrid of TF--IDF and 18 linguistic features achieved 81.52\% pairwise accuracy, versus 66.83\% for a surface model. A policy targeting 20\% review routed 930 of 4,536 predictions to review and achieved 89.63\% accuracy on retained predictions.
+\language=0\relax
+We compare classifiers that identify the original sentence in pairs of original and simplified Brazilian Portuguese sentences. On 1,032 pairs in which the simplification preserved or increased word count, a hybrid of TF--IDF and 18 linguistic features achieved 81.52\% pairwise accuracy, versus 66.83\% for a surface model. To evaluate selective classification, we used all 1,512 pairs across three repetitions. The policy with a 20\% review target flagged 930 of 4,536 predictions and achieved 89.63\% accuracy on the remaining predictions.
 \end{abstract}
 \begin{resumo}
-Comparamos classificadores que identificam a versão original em pares de frases em português brasileiro. Nos 1.032 pares em que a simplificação manteve ou aumentou o número de palavras, o híbrido de TF--IDF e 18 atributos linguísticos obteve 81,52\% de acurácia, ante 66,83\% do modelo superficial. A política com alvo de 20\% de revisão encaminhou 930 de 4.536 previsões e obteve 89,63\% de acurácia nas previsões mantidas.
+Comparamos classificadores que identificam a versão original em pares de frases em português brasileiro. Nos 1.032 pares em que a simplificação manteve ou aumentou o número de palavras, o híbrido de TF--IDF e 18 atributos linguísticos obteve 81,52\% de acurácia, ante 66,83\% do modelo superficial. Para avaliar a triagem, usamos os 1.512 pares em três repetições. Com alvo de revisão de 20\%, o modelo encaminhou 930 de 4.536 previsões e obteve 89,63\% de acurácia nas previsões mantidas.
 \end{resumo}
 \section{Introdução}
 Uma edição para facilitar a leitura pode trocar um termo difícil por uma explicação mais longa. A expressão “medida preventiva”, por exemplo, pode dar lugar a uma descrição do que a medida pretende evitar. Uma regra baseada no comprimento tenderia a classificar a explicação como original, mesmo quando ela foi escrita para tornar mais explícita a informação.
@@ -52,7 +61,7 @@ O formulário recebe duas frases e mostra uma indicação da provável original 
 \clearpage
 \section{Resultados}
 \subsection{Acurácia por comprimento}
-Cada acerto vale um ponto, cada erro vale zero e cada empate vale meio ponto. Calculamos a média das três previsões para cada par. A diferença é calculada sobre os mesmos pares. O intervalo de confiança de 95\% resulta dos percentis de 2.000 reamostragens pareadas de grupos de documentos. Ele descreve a incerteza condicional às previsões, sem retreino.
+Cada acerto vale um ponto, cada erro vale zero e cada empate vale meio ponto. Para cada par, calculamos a média dos pontos obtidos nas três repetições. Comparamos os modelos nos mesmos pares. O intervalo de confiança de 95\% resulta dos percentis de 2.000 reamostragens pareadas de grupos de documentos. Ele descreve a incerteza condicional às previsões, sem retreino.
 \begin{table}[h!]
 \centering\small
 \caption{Acurácia por comprimento da versão simplificada.}
@@ -78,7 +87,7 @@ A cobertura é a fração de previsões mantidas na fila automática. As contage
 \caption{Resultados da triagem com o híbrido.}
 \begin{tabular}{lrrrr}
 \toprule
-Alvo de revisão & Encaminhadas & Cobertura & Acurácia & Erros mantidos\\
+Alvo de revisão & Encaminhadas & Cobertura & \shortstack[r]{Acurácia nas\\previsões mantidas} & Erros mantidos\\
 \midrule
 Sem triagem & 0 & 100,00\% & 82,36\% & 773\\
 10\% & 450 & 90,08\% & 86,44\% & 554\\
@@ -92,7 +101,7 @@ O alvo de 20\% encaminhou 399 erros, 54 empates e 477 previsões corretas. A mai
 \section{Discussão e limitações}
 Se houver pouco tempo para revisão, o alvo de 10\% preserva cobertura de 90,08\%, mas mantém 554 erros. Com o alvo de 20\%, a cobertura cai para 79,50\% e permanecem 374 erros. Os alvos ilustram o efeito de alterar o volume de trabalho da equipe que revisa os pares. A escolha depende do custo de revisar uma previsão e do impacto de aceitar uma atribuição incorreta.
 
-No exemplo discutido no seminário, “outra medida preventiva” foi reescrito como “outra medida para evitar os males causados pelo sol”. A frase passou de 12 para 18 palavras e a versão simplificada tornou explícito o sentido de “preventiva”. O híbrido errou nas três repetições. Esse caso ilustra um tipo de alteração que vale investigar; ele não demonstra que o aumento de comprimento causou o erro.
+Na frase original, o trecho “outra medida preventiva” foi substituído por “outra medida para evitar os males causados pelo sol”. Contando a frase inteira, a versão original tem 12 palavras e a simplificada, 18. O híbrido errou esse par nas três repetições. O resultado, por si só, não mostra que o aumento de comprimento causou o erro.
 
 A análise é retrospectiva: o corpus e parte dos resultados do seminário já eram conhecidos quando o plano foi definido. A avaliação por documento limita a sobreposição entre treino e teste, mas não substitui uma avaliação em outro corpus. O rótulo editorial pode refletir padrões dos autores da simplificação. A aplicação não foi validada em pares de frases que não sejam versões do mesmo conteúdo.
 

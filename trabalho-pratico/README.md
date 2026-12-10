@@ -1,8 +1,8 @@
 # Quando a simplificação deixa a frase mais longa?
 
-**Trabalho prático de PLN | Eduardo, Prince e Rodrigo**
+**Trabalho prático de PLN | Eduardo Lourenço, Prince Nyarko e Rodrigo Braga**
 
-O protótipo receberá duas versões em português da mesma frase e indicará qual o modelo considera original, ou se prefere não decidir. Um uso possível é revisar pares de um acervo de simplificações. O rótulo de referência vem do processo editorial. Acertá-lo não demonstra que um leitor compreendeu melhor a outra versão.
+O protótipo recebe duas versões em português da mesma frase e indica qual delas o modelo considera original ou se recomenda revisão. Um uso possível é revisar pares de um acervo de simplificações. O rótulo de referência vem do processo editorial. Acertá-lo não demonstra que um leitor compreendeu melhor a outra versão.
 
 ## Pergunta
 
@@ -31,10 +31,10 @@ O [seminário](../README.md) já comparou representações e analisou erros. O h
 | 2. Piloto | [Contagem, conferência e fichas](PILOTO.md) | Duas fichas preenchidas e conferidas |
 | 3. Protótipo | [Aplicação local, execução e triagem](PROTOTIPO.md) | Implementado e verificado |
 | 4. Avaliação | Tabelas com incerteza, cobertura, revisão humana e exemplos | [Avaliação automática](AVALIACAO.md) e [revisão humana](REVISAO_HUMANA.md) concluídas |
-| 5. Entrega | [Relatório SBC, slides e roteiro](entrega/README.md) | Versão para revisão da equipe |
+| 5. Entrega | [Relatório SBC, slides e roteiro](entrega/README.md) | Arquivos reunidos para entrega |
 
-**Para retomar:** revisar o [material de entrega](entrega/README.md), ensaiar a demonstração e conferir o acesso da professora. A revisão humana está incorporada ao relatório e ao slide 9.
+**Para entrega:** confira o acesso da professora a esta branch e use os arquivos da [pasta de entrega](entrega/README.md).
 
 **Calendário:** apresentação em 7 de dezembro de 2026 (até 15 minutos, com participação dos três); entrega em 13 de dezembro (relatório em PDF com pelo menos cinco páginas de texto e uma de referências, código, documentação e slides). Na organização final do GitHub, verificar a execução a partir do README e o acesso da professora.
 
-**Uso de ferramentas de IA — registro da etapa 1:** o ChatGPT apoiou a consulta a referências, a delimitação da pergunta, a elaboração do protocolo e a redação deste documento. A equipe revisará o protocolo e registrará os usos das etapas seguintes e os prompts relevantes para a declaração final.
+**Uso de ferramentas de IA — registro da etapa 1:** o ChatGPT apoiou a consulta a referências, a delimitação da pergunta, a elaboração do protocolo e a redação deste documento. Os usos nas etapas seguintes constam no [registro de prompts](entrega/PROMPTS.md).
