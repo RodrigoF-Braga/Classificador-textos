@@ -1,0 +1,93 @@
+{
+  "comprimento": {
+    "mais curta": {
+      "pares": 480,
+      "documentos": 140,
+      "regra_comprimento": 1.0,
+      "superficie": 0.6833333333333333,
+      "hibrido": 0.8416666666666667,
+      "ganho_pp": 15.833333333333332,
+      "ic95_pp": [
+        12.120780043783846,
+        19.899651325652957
+      ]
+    },
+    "igual": {
+      "pares": 497,
+      "documentos": 139,
+      "regra_comprimento": 0.5,
+      "superficie": 0.6291079812206573,
+      "hibrido": 0.7773306505700872,
+      "ganho_pp": 14.82226693494299,
+      "ic95_pp": [
+        10.106726049979393,
+        19.573595146871
+      ]
+    },
+    "mais longa": {
+      "pares": 535,
+      "documentos": 139,
+      "regra_comprimento": 0.0,
+      "superficie": 0.7046728971962617,
+      "hibrido": 0.8504672897196262,
+      "ganho_pp": 14.57943925233645,
+      "ic95_pp": [
+        10.444468988492348,
+        18.691163885323064
+      ]
+    },
+    "igual ou maior": {
+      "pares": 1032,
+      "documentos": 151,
+      "regra_comprimento": 0.24079457364341086,
+      "superficie": 0.66828165374677,
+      "hibrido": 0.8152454780361758,
+      "ganho_pp": 14.696382428940572,
+      "ic95_pp": [
+        11.495967198719892,
+        17.94510751303507
+      ]
+    },
+    "todos": {
+      "pares": 1512,
+      "documentos": 154,
+      "regra_comprimento": 0.4818121693121693,
+      "superficie": 0.6730599647266313,
+      "hibrido": 0.8236331569664902,
+      "ganho_pp": 15.057319223985893,
+      "ic95_pp": [
+        12.511521933394258,
+        17.552446059671418
+      ]
+    }
+  },
+  "triagem": {
+    "0": {
+      "decisoes": 4536,
+      "encaminhadas": 0,
+      "cobertura": 1.0,
+      "acuracia": 0.8236331569664903,
+      "erros_mantidos": 773,
+      "erros_encaminhados": 0,
+      "empates_encaminhados": 0
+    },
+    "10": {
+      "decisoes": 4086,
+      "encaminhadas": 450,
+      "cobertura": 0.9007936507936508,
+      "acuracia": 0.8644150758688204,
+      "erros_mantidos": 554,
+      "erros_encaminhados": 219,
+      "empates_encaminhados": 54
+    },
+    "20": {
+      "decisoes": 3606,
+      "encaminhadas": 930,
+      "cobertura": 0.794973544973545,
+      "acuracia": 0.8962839711591791,
+      "erros_mantidos": 374,
+      "erros_encaminhados": 399,
+      "empates_encaminhados": 54
+    }
+  }
+}

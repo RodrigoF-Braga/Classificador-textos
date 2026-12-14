@@ -1,0 +1,136 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec,booktabs}
+\setsansfont{Liberation Sans}
+\definecolor{marinho}{HTML}{132941}
+\definecolor{verde}{HTML}{006B60}
+\definecolor{cinza}{HTML}{ECF4F3}
+\setbeamercolor{normal text}{fg=marinho,bg=white}
+\setbeamercolor{frametitle}{fg=marinho}
+\setbeamercolor{structure}{fg=verde}
+\setbeamercolor{block title}{fg=white,bg=verde}
+\setbeamercolor{block body}{fg=marinho,bg=cinza}
+\setbeamerfont{frametitle}{series=\bfseries,size=\LARGE}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\color{verde}\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{.65em}}
+\title{Quando a simplificação deixa a frase mais longa?}
+\subtitle{Identificação da versão original e triagem em português}
+\author{Eduardo Lourenço • Prince Nyarko • Rodrigo Braga}
+\institute{UFPA | Trabalho prático de PLN}
+\date{7 de dezembro de 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Uma explicação pode alongar a frase}
+\begin{block}{Trecho original}
+outra medida preventiva
+\end{block}
+\begin{block}{Trecho simplificado}
+outra medida para evitar os males causados pelo sol
+\end{block}
+\vspace{.5em}
+\textbf{Pergunta:} o modelo ainda reconhece a original quando a reescrita não fica mais curta?
+\end{frame}
+\begin{frame}{O corpus fornece a ordem editorial}
+\textbf{PorSimplesSent: 1.512 pares de 154 documentos.}\\
+Versão original e simplificação natural, sem divisão de frases.
+\vspace{1em}
+
+\begin{tabular}{lr}
+Mais curta & 480 pares\\
+Mesmo tamanho & 497 pares\\
+Mais longa & 535 pares
+\end{tabular}
+\vspace{1em}
+
+\textbf{Recorte principal:} 1.032 pares de mesmo tamanho ou mais longos.
+\end{frame}
+\begin{frame}{O híbrido compara duas representações}
+\begin{block}{Referências para a comparação}
+Regra de comprimento: escolhe a frase mais longa.\\
+Superficial: quatro medidas, como número de palavras e média de letras.
+\end{block}
+\begin{block}{Híbrido}
+TF--IDF de palavras e bigramas + 18 atributos de superfície, léxico e sintaxe.
+\end{block}
+O classificador aprende pesos para a diferença entre os vetores A e B.
+\end{frame}
+\begin{frame}{Nenhum documento de teste escolhe o limiar}
+\begin{itemize}\setlength\itemsep{.9em}
+\item Cinco partes externas por documento, com três repetições.
+\item Em cada treino externo: três partes internas escolhem a regularização e estimam os limiares.
+\item Alvos de 10\% e 20\% de revisão: aplicar ao teste somente após fixar os limiares.
+\end{itemize}
+\end{frame}
+\begin{frame}{O ganho se mantém quando a frase cresce}
+\begin{tabular}{lrrr}
+\toprule
+Simplificação & Regra & Superficial & Híbrido\\
+\midrule
+Mais curta & 100,00\% & 68,33\% & 84,17\%\\
+Mesmo tamanho & 50,00\% & 62,91\% & 77,73\%\\
+Mais longa & 0,00\% & 70,47\% & 85,05\%\\
+\midrule
+Mesmo tamanho ou mais longa & 24,08\% & 66,83\% & \textbf{81,52\%}\\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+\begin{block}{No recorte principal: +14,70 pontos percentuais}
+IC 95\% de 11,50 a 17,95 pp, com reamostragem pareada por documento.
+\end{block}
+\end{frame}
+\begin{frame}{A triagem troca cobertura por menos erros}
+\begin{tabular}{lrrr}
+\toprule
+Alvo de revisão & Cobertura & Acurácia mantida & Erros mantidos\\
+\midrule
+Sem triagem & 100,00\% & 82,36\% & 773\\
+10\% & 90,08\% & 86,44\% & 554\\
+20\% & 79,50\% & 89,63\% & 374\\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+\begin{block}{930 encaminhamentos no alvo de 20\%}
+399 erros, 54 empates e 477 previsões que já estavam corretas.
+\end{block}
+\small A contagem usa 4.536 previsões em três repetições.
+\end{frame}
+\begin{frame}{Demonstração: comparar duas frases}
+\begin{enumerate}\setlength\itemsep{.7em}
+\item Inserir as duas versões e ler a decisão.
+\item Trocar A e B para observar a inversão do escore.
+\item Colar a mesma frase nos dois campos para mostrar o encaminhamento.
+\end{enumerate}
+\vspace{.8em}
+O modelo roda no computador. O escore indica a direção da decisão; não é uma probabilidade.
+\end{frame}
+\begin{frame}{Os revisores concordaram em 13 de 30 pares}
+\begin{tabular}{lr}
+\toprule
+Comparação das respostas & Pares\\
+\midrule
+Escolheram a mesma frase & 13\\
+Escolheram frases opostas & 11\\
+Um escolheu; o outro indicou empate & 6\\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+\begin{block}{Dois julgamentos podem divergir}
+Um integrante preferiu a frase com “choque térmico”; o outro, a reescrita com “choque de temperatura”.
+\end{block}
+\small A comparação alinhou o conteúdo das frases, pois A e B mudavam de posição.
+\end{frame}
+\begin{frame}{O que podemos concluir}
+\begin{itemize}\setlength\itemsep{.9em}
+\item Nesse corpus, o híbrido identificou a original em muitos pares em que a simplificação ficou mais longa.
+\item A triagem manteve menos erros na fila automática e criou trabalho de revisão.
+\item Os rótulos são editoriais. As duas fichas descrevem a percepção da equipe; ainda falta avaliar com leitores externos e em outro corpus.
+\end{itemize}
+\end{frame}
+\begin{frame}{Referências}
+\small
+Leal, Duran e Aluísio (2018). \textit{A Nontrivial Sentence Corpus for the Task of Sentence Readability Assessment in Portuguese.}
+\\[.8em]
+Vajjala (2022). \textit{Trends, Limitations and Open Challenges in Automatic Readability Assessment Research.}
+\\[.8em]
+El-Yaniv e Wiener (2010). \textit{On the Foundations of Noise-free Selective Classification.}
+\end{frame}
+\end{document}
